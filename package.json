@@ -1,0 +1,25 @@
+{
+  "name": "last-window",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "最後航窗　地球撤離與星際競速",
+  "engines": { "node": ">=22.13.0 <23 || >=23.4.0" },
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "start": "node play/host.cjs",
+    "backup": "node tools/backup.mjs",
+    "dev": "node tools/build.mjs && node game/host/server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "balance": "node tools/balance.mjs",
+    "years": "node tools/years.mjs",
+    "trial": "node play/host.cjs --trial --port=4179"
+  },
+  "dependencies": {
+    "three": "0.187.0",
+    "ws": "8.23.4"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

@@ -1,0 +1,22 @@
+node_modules/
+.DS_Store
+coverage/
+*.log
+.tmp/
+
+.universe/
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite
+*.sqlite-journal
+*.zip
+
+# Local material and isolated web publishing builds
+/design/
+/.pages/
+.env
+.env.*
+*.db
+*.sqlite-*
+*私人憑證*.json
+

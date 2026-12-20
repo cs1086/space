@@ -1,0 +1,10 @@
+import {escortName} from './auxiliary.js';
+import {esc} from '../ui/icons.js';
+export const button=(k,v,s,style='secondary',off=false)=>`<button data-k="${k}" data-v="${esc(v)}" class="${style}" ${off?'disabled':''}>${s}</button>`;
+export const act=(v,s,style='main',off=false)=>button('act',v,s,style,off);
+export const pair=(l,r)=>`<div class="pair"><span>${l}</span><b>${r}</b></div>`;
+export const section=(body)=>`<div class="section">${body}</div>`;
+export const clock=until=>`<time data-end="${until}"></time>`;
+export const nameOf=(g,id)=>esc(escortName(id)||g.world?.players?.find(t=>t.id===id)?.name||'人類共用');
+export const fmt=new Intl.NumberFormat('zh-TW');
+export const number=n=>fmt.format(n);

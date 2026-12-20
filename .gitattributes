@@ -1,0 +1,9 @@
+*.cmd -text
+*.command text eol=lf
+*.jpg binary
+*.woff2 binary
+*.ttf binary
+play/assets/* -text -diff linguist-vendored
+play/flight.js linguist-generated
+play/host.cjs linguist-generated
+voyage/world.js linguist-generated

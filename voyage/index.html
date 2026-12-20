@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<base href="../">
+<title>最後航窗 · 常駐遠征</title>
+<meta name="theme-color" content="#070f1d">
+<link rel="icon" href="play/orbit.svg">
+<link rel="stylesheet" href="voyage/world.css">
+<script defer src="voyage/world.js"></script>
+</head>
+<body>
+<div id="sky"><canvas id="universe" aria-hidden="true"></canvas></div>
+<header id="mast">
+<a class="brand" href="index.html" title="返回 3D 飛行"><img src="play/orbit.svg" alt=""><span>最後航窗<small>LAST WINDOW</small></span></a>
+<nav id="nav" hidden>
+<button data-k="tab" data-v="map">航行星圖</button><button data-k="tab" data-v="events">宇宙廣播 <i id="unread" hidden></i></button><button data-k="tab" data-v="roster">船長進度 <i id="appeals" hidden></i></button><button data-k="tab" data-v="lands">星港 <i id="letters" hidden></i></button><button data-k="tab" data-v="ranking">排行榜</button>
+</nav>
+<div class="links"><span id="network">連線中</span><a href="voyage/study.html" id="study">遠征試算</a><button data-k="sound" id="sound" class="icon" aria-label="音效"></button><button data-k="manual" class="icon" aria-label="遊戲手冊">?</button><button data-k="identity" hidden id="pilot"></button></div>
+</header>
+<section id="start">
+  <div class="eyebrow">LIVE UNIVERSE　 /　常駐世界測試版</div>
+  <h1>常駐遠征</h1>
+  <p class="intro">地球即將毀滅。所有船長共用這片宇宙，<br>第一個抵達移居地的人，將決定人類的未來。</p>
+  <div class="entryStats" id="summary"></div>
+  <div id="entry" hidden>
+    <form id="register">
+      <label for="name">你的船長名稱</label>
+      <input id="name" type="text" maxlength="24" autocomplete="off" placeholder="輸入全服唯一名稱">
+      <small>登記後永久保留，無法更名。建議使用暱稱。</small>
+      <button class="main" id="enroll">開始遠征　→</button>
+    </form>
+    <button data-k="memorial" class="main" id="memorial" hidden>觀看著陸與最終排名　→</button>
+    <button data-k="lessons" class="secondary" id="training">先跟電腦演習　↗</button>
+    <button data-k="restore" class="ghost">已有船長憑證，接回原船</button>
+  </div>
+  <div id="entryNote" aria-live="polite">正在聯絡地球發射港…</div>
+  <div class="jumpLinks"><a href="index.html">3D 飛行</a><a href="guide.html">圖解玩法 ↗</a><a href="voyage/study.html">試算一年航程</a></div>
+</section>
+<div id="hud" hidden>
+  <section class="stores" id="stores"></section>
+  <main>
+    <section class="left">
+      <div id="maphead"></div>
+      <div id="chart">
+        <div id="grid"></div>
+        <svg id="lanes" viewBox="0 0 1000 1000" preserveAspectRatio="none"></svg>
+        <div id="markers"></div><div id="craft" hidden>▲</div>
+        <div id="deck" hidden></div>
+        <div id="legend"><span>安全港</span><span>危險區 · 可交火</span><span>選定座標</span></div>
+      </div>
+      <div id="orders"></div>
+      <div id="archive" hidden></div>
+    </section>
+    <aside id="panel"></aside>
+  </main>
+  <footer id="news"></footer>
+</div>
+<dialog id="dialog"></dialog><div id="toast" aria-live="polite"></div>
+<noscript>請開啟 JavaScript 後重新整理。</noscript>
+</body>
+</html>

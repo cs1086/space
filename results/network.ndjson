@@ -1,0 +1,2 @@
+{"total":500,"active":96,"cycles":36,"avgMs":21.84,"p95Ms":31.73,"meanTotalBytes":221350.67,"perClientBytesPerTick":2306}
+{"total":500,"active":96,"accepted":384,"p50ms":15.7,"p95ms":19.4,"maxms":21.1,"convergenceMs":2902,"meanClientKiB":204.7,"receivedByAll":true}

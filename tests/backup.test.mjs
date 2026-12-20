@@ -1,0 +1,34 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {existsSync,mkdtempSync,readdirSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {backupWorld} from '../tools/backup.mjs';
+import {Voyage} from '../game/voyage/store.mjs';
+
+test('make a private copy while a flight is running; it reopens independently with pending jobs and the same credential',t=>{
+  const base=mkdtempSync(join(tmpdir(),'space-copy-')),path=join(base,'world.sqlite'),dir=join(base,"世界的 ' 備份");
+  t.after(()=>rmSync(base,{force:true,recursive:true}));
+  assert.throws(()=>backupWorld(path,dir));
+  assert.ok(!existsSync(path)&&!existsSync(dir));
+  let now=1800000000000;
+  const u=new Voyage({path,now:()=>now});t.after(()=>u.close());
+  const a=u.register('島風');
+  u.command(a.id,{cmd:'jump',ref:'copy0001'});
+  const keep=backupWorld(path,dir);
+  assert.equal(keep.players,1);
+  assert.deepEqual(readdirSync(join(keep.path,'..')),['world.sqlite']);
+  u.register('春雨');
+  const newer=backupWorld(path,dir);
+  assert.notEqual(newer.path,keep.path);assert.equal(newer.players,2);
+  now+=38000;
+  const reopened=new Voyage({path:keep.path,now:()=>now});t.after(()=>reopened.close());
+  reopened.tick();
+  assert.equal(reopened.verify(a.badge),a.id);
+  assert.equal(reopened.pilot(a.id).sector,1);
+  assert.equal(reopened.roster().length,1);
+  assert.equal(u.pilot(a.id).sector,0);
+  assert.equal(u.roster().length,2);
+  assert.throws(()=>reopened.register('島風'),/已被/);
+  u.tick();assert.equal(u.pilot(a.id).sector,1);
+});

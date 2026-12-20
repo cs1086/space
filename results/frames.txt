@@ -1,0 +1,15 @@
+title high 1920x1080 60fps med 16.7ms p95 16.8ms 47calls 33148tris 15tex 28geo 8192
+ground high 1920x1080 60fps med 16.7ms p95 16.8ms 175calls 450532tris 33tex 59geo 8192
+crew,3 high 1920x1080 60fps med 16.7ms p95 16.7ms 175calls 450532tris 33tex 234geo 8192
+ascend,1100 high 1920x1080 60fps med 16.7ms p95 16.7ms 46calls 327796tris 33tex 238geo 8192
+ascend,15000 high 1920x1080 60fps med 16.7ms p95 16.8ms 34calls 17814tris 33tex 238geo 8192
+fly,moon,140 high 1920x1080 60fps med 16.7ms p95 16.7ms 92calls 169450tris 33tex 257geo 8192
+land,moon,62 high 1920x1080 60fps med 16.7ms p95 16.8ms 82calls 759292tris 36tex 276geo 8192
+dock,titan high 1920x1080 60fps med 16.7ms p95 16.7ms 54calls 55372tris 40tex 293geo 8192
+dock,void high 1920x1080 60fps med 16.7ms p95 16.8ms 34calls 17814tris 41tex 294geo 8192
+land,b,42 high 1920x1080 60fps med 16.7ms p95 16.8ms 79calls 723720tris 44tex 310geo 8192
+ERRORS []
+land,moon,62 high 1920x1080 60fps med 16.7ms p95 16.8ms 82calls 759292tris 20tex 47geo 8192
+land,b,42 high 1920x1080 60fps med 16.7ms p95 16.8ms 81calls 1307484tris 23tex 66geo 8192
+finish high 1920x1080 60fps med 16.7ms p95 16.8ms 74calls 1307274tris 23tex 66geo 8192
+ERRORS []
