@@ -1,7 +1,4 @@
-import {createHash,randomBytes,randomInt} from 'node:crypto';
-import {createRequire} from 'node:module';
-import {dirname} from 'node:path';
-import {mkdirSync} from 'node:fs';
+import {digest,makeBadge,openDatabase,randomInt} from '#voyage-platform';
 import {radio,calibration,namePair,drive,horizon,mission,landId,price,HOUR,site,closestPort,jumpTarget,recharge,systemName,quote,GOAL,DAY,MAX_CARGO,WRECK_LIFE,PULSE} from './shared.js';
 import {passage,steer,transit,yieldText} from './passage.js';
 import {Logbook} from './journal.mjs';
@@ -14,8 +11,6 @@ import {escortName,crewSize,seats,choices,assistedPrize,fullPrize} from './auxil
 import {fillCrew,stationCrew,reactToPlot} from './auxiliary.mjs';
 import {arena,admit,alive,beginCoop,promisePower,choose,snapshot,resolve} from './encounter.js';
 
-const digest=badge=>createHash('sha256').update(badge).digest('hex');
-const nodeRequire=createRequire(typeof __filename!=='undefined'?__filename:process.cwd()+'/voyage.cjs');
 export class Rule extends Error{}
 function ensure(ok,text){if(!ok)throw new Rule(text)}
 const pick=raw=>raw&&JSON.parse(raw.body);
@@ -34,10 +29,8 @@ const initial=(id,name,now,period)=>({
 });
 export class Voyage {
   constructor({path=':memory:',period=DAY,now=unix,roll=()=>randomInt(1000000)/1e6}={}){
-    const {DatabaseSync}=nodeRequire('node:sqlite');
-    if(path!==':memory:')mkdirSync(dirname(path),{recursive:true});
     this.now=now;this.roll=roll;
-    const db=this.db=new DatabaseSync(path);
+    const db=this.db=openDatabase(path);
     db.exec(`PRAGMA busy_timeout=4000;
       PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL;
       CREATE TABLE IF NOT EXISTS universe (id INTEGER PRIMARY KEY CHECK (id=1), period INTEGER NOT NULL,
@@ -105,7 +98,7 @@ export class Voyage {
     return this.tx(()=>{
       ensure(!this.meta().winner,'本次遠征已結束，星圖仍可查閱');
       ensure(!this.db.prepare('SELECT 1 FROM pilots WHERE canonical=?').get(key),'名稱已被其他船長使用，請換一個');
-      const badge=randomBytes(32).toString('base64url');
+      const badge=makeBadge();
       const id=this.db.prepare('INSERT INTO pilots(name,canonical,badge) VALUES(?,?,?)').run(name,key,digest(badge)).lastInsertRowid;
       const p=initial(id,name,now,this.period);
       this.save(p);

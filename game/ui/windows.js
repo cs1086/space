@@ -1,3 +1,5 @@
+import {webEdition,voyageLabel} from '../edition.js';
+import {exercises} from '../voyage/exercises.js';
 import {MODES,NODE,COLOURS,clamp,MODULES,fmtTime,describe} from '../core/world.js';
 import {ico,keycap,esc,iconButton,byId,num} from './icons.js';
 export function modal(title,eyeline,body,cls='',canClose=true){
@@ -27,17 +29,17 @@ export function configure(p){
   return modal('出發人員','CREW',`
     ${name(p.name)}
     <label class="setting"><b>電腦對手</b><select id="count" ${p.mode==='practice'?'disabled':''}>${counts(p.mode==='practice'?1:p.count)}</select></label>
-    <p>${p.mode==='practice'?'地月試飛是單人任務。切換為快速競速或標準遠征，即可加入電腦對手。':'選擇整場參與的飛船總數，剩餘席位由電腦駕駛。若要邀請其他玩家，請進入連線大廳。'}</p>
-    <div class="dialogActions"><button class="secondary" data-act="lobby">連線大廳</button><button class="primary" data-act="close">確定</button></div>`);
+    <p>${p.mode==='practice'?'地月試飛是單人任務。切換為快速競速或標準遠征，即可加入電腦對手。':'選擇整場參與的飛船總數，剩餘席位由電腦駕駛。'+(webEdition?'':'若要邀請其他玩家，請進入連線大廳。')}</p>
+    <div class="dialogActions"><button class="secondary" data-act="lobby">${webEdition?'挑戰演習':'連線大廳'}</button><button class="primary" data-act="close">確定</button></div>`);
 }
 export function pause(online,sortie=false){
   return modal(online?'航程持續中':'航程已暫停','FLIGHT DECK',`
-    <p>${sortie?'地月飛行持續中。完成登月並精煉水冰後，物資將帶回常駐遠征。':online?'連線對手與補給倒數仍在進行。飛行中可先開啟輔助再查看手冊。':'正在遊玩離線模式，關閉選單即可接續航程。'}</p>
+    <p>${sortie?'地月飛行持續中。完成登月並精煉水冰後，物資將帶回'+voyageLabel+'。':online?'連線對手與補給倒數仍在進行。飛行中可先開啟輔助再查看手冊。':'正在遊玩離線模式，關閉選單即可接續航程。'}</p>
     <div class="pauseList"><button data-act="close" class="primary">繼續飛行 ${ico('arrow')}</button>
     <button class="secondary" data-act="map">${ico('map')} 查看星圖</button>
     <button class="secondary" data-act="help">${ico('guide')} 飛行手冊</button>
     <button class="secondary" data-act="settings">${ico('settings')} 飛行設定</button>
-    <button class="ghost" data-act="quit">${sortie?'返回常駐遠征':'離開本局'}</button></div>`);
+    <button class="ghost" data-act="quit">${sortie?'返回'+voyageLabel:'離開本局'}</button></div>`);
 }
 export function confirmExit(online,sortie=false){
   if(sortie)return modal('中止地月飛行？','RETURN',`<p>未完成的任務不會獲得採冰獎勵。你會回到地球發射港，原有資源與領地均保留。</p>
@@ -70,6 +72,15 @@ export function credits(){
     </div><div class="dialogActions"><a class="secondary inline" target="_blank" rel="noopener" href="play/credits.html">完整出處與授權 ${ico('link')}</a><button class="primary" data-act="close">返回</button></div>`,'big');
 }
 export function lobby(p,code=''){
+  if(webEdition){
+    const cards=['mercy','raid','pact','whale','ambush','watch','convoy','finish','ice','brood'].map(key=>{
+      const m=exercises[key];
+      return `<a href="voyage/?training=${key}"><b>${m.title}　↗</b><span>${m.sub}</span></a>`;
+    });
+    return modal('挑戰演習','SIMULATOR　/　10',`<p>隨選一場，對手由電腦操控。演習結束後不影響個人遠征。</p>
+      <div class="practiceMenu">${cards.join('')}</div>
+      <div class="dialogActions"><a class="secondary inline" href="guide.html">圖解玩法</a><a class="primary inline" href="guide.html#multiplayer">多人連線說明 ↗</a></div>`,'big');
+  }
   if(location.protocol==='file:')return modal('連線大廳','LOCAL NETWORK',`
     <p>請用房主提供的網址開啟遊戲，再輸入五碼房號。若要在這台電腦開房，執行遊戲資料夾內的「啟動連線.command」，讓其他玩家在同一網路開啟顯示的區網網址。</p>
     <div class="dialogActions"><button class="secondary" data-act="close">返回</button><a class="primary inline" href="http://127.0.0.1:4178/">進入本機伺服器 ${ico('arrow')}</a></div>`);

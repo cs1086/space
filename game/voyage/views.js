@@ -1,3 +1,4 @@
+import {webEdition,voyageLabel} from '../edition.js';
 import {crewSize,choices as fillOptions,assistedPrize,fullPrize} from './auxiliary.js';
 import {eventOK,noteworthy} from './archive.js';
 import {eventLinks,offerTag} from './reckoning.js';
@@ -66,7 +67,7 @@ export function orders(g){
   const phrase=p.rebuild?'飛船損毀，請選擇重生點':p.raid?'已進入單人生還事件':j?p.last:here.title+'　·　'+p.last;
   const info=meta.winner?'本次遠征已結束':j?`${clock(j.end)}　<span>${phrase}</span>`:esc(phrase);
   return `<div class="status">${info}<div class="line"><i ${j?'id="travelBar"':''} style="--p:${j?0:p.sector*100/GOAL}%"></i></div>
-    <small>${g.training?'單人演習':meta.period===DAY?'常駐遠征':'加速測試'}　·　第 ${Math.max(1,Math.floor((g.now()-meta.epoch)/meta.period)+1)} 天　·　航程 ${p.sector} / ${GOAL}</small></div>
+    <small>${g.training?'單人演習':meta.period===DAY?voyageLabel:'加速測試'}　·　第 ${Math.max(1,Math.floor((g.now()-meta.epoch)/meta.period)+1)} 天　·　航程 ${p.sector} / ${GOAL}</small></div>
     <div class="charge">${p.charges<3?'下次蓄能 '+clock(p.next):'蓄能已滿'}<br><small>探測至 ${code(horizon(meta,g.now()))}</small></div>
     ${recent?button('report',report.seq,'戰報','mild'):''}
     ${p.rebuild?button('tab','lands','選擇重生','main'):g.tab==='map'?g.point===p.site&&g.sector===p.sector?button('plan','','航行計畫','ghost'):button('self','','回到船位','ghost'):button('tab','map','返回星圖','secondary')}`;
@@ -139,7 +140,7 @@ function prospect(p,n,f,now,here){
 export function inspect(g){
   const p=g.me,f=g.world.meta,n=site(g.sector,g.point),now=g.now(),j=p.job;
   if(f.winner)return finale(g);
-  if(g.state.sortie)return `<div class="eyebrow">LUNAR MISSION</div><h2>地月飛行中</h2><p>請在飛行分頁繼續這趟任務。若分頁已關閉，你可在兩分鐘內接回飛船。</p>
+  if(g.state.sortie)return `<div class="eyebrow">LUNAR MISSION</div><h2>地月飛行中</h2><p>${webEdition?'上次的航程已暫停。離開飛行畫面兩分鐘內可接回飛船，逾時將回到地球發射港。':'請在飛行分頁繼續這趟任務。若分頁已關閉，你可在兩分鐘內接回飛船。'}</p>
     <div class="stack">${button('takeoff','','接回 3D 飛行','main')}${button('endFlight','','中止任務','secondary')}</div>`;
   if(p.paired)return dealPanel(g);
   if(p.raid&&g.state.raid?.me)return raidPanel(g);
@@ -351,10 +352,10 @@ export function archiveRows(g){
     ${!g.me.rebuild&&g.state.watch.length?button('watchList','','守港委託　'+g.state.watch.length+' 份　↗','mild'):''}
     <p class="subtle">${g.world.meta.winner?'按星港查看最終座標。':g.me.rebuild?'可選任一人類星港。跨星系會失去剩餘貨物，躍遷引擎需校準 '+resetTime(g.world.meta.period)+'。':'轉移費由倉庫支付，距離越遠越貴。'}　${lands.length} 座星港</p>`+page.pager+page.rows.map(n=>placeButton(g,n)).join('')+page.pager;
 }
-export const manual=`<div class="stack">${button('lessons','','進入單人演習　·　電腦對手','mild')}</div><h3>地月首航</h3><p>從地球發射港可選擇 3D 飛行。按 Q 上車，F 導航，E 登船。抵達月面後採冰，貨物與領地任務會接回星圖。飛行進度短暫保留兩分鐘，伺服器重啟時會回到發射港。</p>
+export const manual=`<div class="stack">${button('lessons','','進入單人演習　·　電腦對手','mild')}</div><h3>地月首航</h3><p>從地球發射港可選擇 3D 飛行。按 Q 上車，F 導航，E 登船。抵達月面後採冰，貨物與領地任務會接回星圖。${webEdition?'離開地月飛行後兩分鐘內可接回飛船，逾時回到地球發射港。個人遠征只在此瀏覽器保存。想跟真人遊玩請看 <a href="guide.html#multiplayer">多人連線說明</a>。':'飛行進度短暫保留兩分鐘，伺服器重啟時會回到發射港。'}</p>
   <h3>第一座領地</h3><p>在太陽系點「月球南極」並飛往當地。精煉一次水冰，交付 12 物資就能佔領。領地為領主逐時計算產出，首 24 小時受保護。之後其他船長也能解任務接管。</p>
   <h3>守港委託</h3><p>有領地後，點「船長進度」的名字可私下託付星港。先託管八小時產量，對方有 72 小時接約、完成當地任務，再選擇收酬守港或自費奪港。守約可延長一天保護期，每次佔領限一次。背叛、逾時、婉拒或港口遭搶時，酬勞退還。接約後只有受託人可辭退，辭退不算失信。</p>
-  <h3>全服共用的星港</h3><p>在安全港交貨可把貨艙物資放進倉庫。已佔領的星港之間可轉移，基本費 4，每 50 航距單位加 1，不滿 50 以 50 計算。倉庫安全，船貨會被搶。</p>
+  <h3>星港與轉移費</h3><p>在安全港交貨可把貨艙物資放進倉庫。已佔領的星港之間可轉移，基本費 4，每 50 航距單位加 1，不滿 50 以 50 計算。倉庫安全，船貨會被搶。</p>
   <h3>外星系補給與船塢</h3><p>離開太陽系後，各安全港可交貨、維修、充電。請到冰衛星精煉燃料，到生態站補糧。已佔領的星港可付費整備，一次補滿。外來船長支付的整備費有四分之一歸領主，捨去小數。沒油仍可請求拖船送往安全港。</p>
   <p>在安全港可用倉庫物資改裝一組設備，汰換或損毀後不退費。重炮對通用艦體只需兩炮，複合裝甲耐打卻更耗油，節流引擎跑得遠但較慢，光譜陣列能提高掃描後採集的收益。</p>
   <h3>沿途採集</h3><p>每 20 分鐘探測到新一批貨源。每人每個地點能足量採集三次，接著每次減半，最少一份。開工就計一次，作業途中遇上更新也按出發時的產量計算。冰礦燃料、失聯船糧食、共同打撈和親自登月獎勵不受影響。</p>
@@ -368,6 +369,6 @@ export const manual=`<div class="stack">${button('lessons','','進入單人演�
   <p>在「船長進度」點名字查看往來。被背叛或擊毀的船長可出資懸賞，下一個擊毀目標的玩家會領走全額。多人可合資，天災造成的死亡不會解除通緝。</p>
   <h3>一個座位</h3><p>首領戰需 2 至 8 艘飛船，可由在場真人一致同意補入電腦。擊毀電腦不算擊殺。若有電腦參戰，勝利貨物上限從 60 降至 32。合作期間必須有人護盾、有人開火，大家都能私藏能量。每輪 25 秒，全員送出立即結算。破盾後決鬥，只有一位能活著帶走核心，也可能全滅。預設退回入場前的生存點。</p>
   <h3>決鬥密約</h3><p>決鬥有三人以上存活時，可私下邀一人聯手攻擊第三人。對方可答應、私下婉拒或公開揭穿。每輪只可主動提議一次。簽約後仍要各自下令，沒照約定開火的一方會留下背叛紀錄。</p>
-  <h3>廣播、排名與身分</h3><p>點擊廣播前往事件座標。排行榜每幾秒更新一次，領地、遊玩時間、資源和擊毀各自計分。右上角點船長名稱可備份憑證，名稱一經登記無法更改。</p>
+  <h3>廣播、排名與身分</h3><p>點擊廣播前往事件座標。排行榜每幾秒更新一次，領地、遊玩時間、資源和擊毀各自計分。${webEdition?'個人紀錄存在這台裝置，多人世界和演習另行計算。':'右上角點船長名稱可備份憑證，名稱一經登記無法更改。'}</p>
   <p><a href="guide.html" target="_blank" rel="noopener">圖解玩法與演習 ↗</a>　<a href="index.html?reference=384">觀測宇宙尺度 ↗</a>　<a href="voyage/study.html" target="_blank" rel="noopener">遠征試算 ↗</a>　<a href="play/credits.html" target="_blank" rel="noopener">資料來源 ↗</a>　<a href="index.html">回 3D 飛行</a></p>`;
 

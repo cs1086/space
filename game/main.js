@@ -1,3 +1,4 @@
+import {webEdition,voyageLabel} from './edition.js';
 import {anchors} from './voyage/anchors.js';
 import {Screen} from './graphics/render.js';
 import {menu,updateMode} from './ui/menu.js';
@@ -34,8 +35,10 @@ function errorScreen(err){
   document.body.classList.remove('ready');
   const load=byId('loading');
   load.innerHTML=`<div class="loadError"><img src="play/orbit.svg" alt=""><b>無法建立飛行畫面</b>
-    <p>${esc(err?.message||err)}</p><p>請使用支援 WebGL 2 的瀏覽器，並確認 play 資料夾與 index.html 在一起。</p>
-    <button class="primary" id="reload">重新載入</button></div>`;
+    <p>${esc(err?.message||err)}</p>
+    <p>${webEdition?'3D 飛行需要 WebGL 2。你也可以在簡易星圖上探索宇宙、採礦和佔領星球。':'請使用支援 WebGL 2 的瀏覽器，並確認 play 資料夾與 index.html 在一起。'}</p>
+    <div class="fallbackActions">${webEdition?'<a class="primary" href="voyage/">進入個人遠征</a>':''}
+    <button class="${webEdition?'secondary':'primary'}" id="reload">重新載入</button></div></div>`;
   byId('reload').onclick=()=>location.reload();
   console.error(err);
 }
@@ -53,7 +56,7 @@ class App{
     this.chart='route';this.frozen=false;
     this.reference=Number(new URLSearchParams(location.search).get('reference')??-1);
     this.direction=anchors[this.reference]||null;
-    this.sortie=!!networkURL&&new URLSearchParams(location.search).get('flight')==='moon';
+    this.sortie=(webEdition||!!networkURL)&&new URLSearchParams(location.search).get('flight')==='moon';
   }
   get host(){return !!this.conn.room&&this.conn.room.me===this.conn.room.host}
   async init(){
@@ -76,14 +79,15 @@ class App{
       if(this.v.transit){this.v.transit.planets.lens=null;this.v.transit.lastWorld=''}
       this.clearWindows();
     });
+    if(webEdition&&this.sortie)addEventListener('pageshow',e=>{if(e.persisted)location.replace('voyage/')});
     this.home(false);
     document.body.classList.add('ready');
     if(__PREVIEW__)attachPreview(this);
     if(this.sortie){
-      let badge='';
-      try{badge=localStorage.getItem('last-window.captain.v1')}catch{}
+      let badge=webEdition?'single':'';
+      if(!webEdition)try{badge=localStorage.getItem('last-window.captain.v1')}catch{}
       this.open('loading',true);
-      if(!badge)this.flightError('請先進入常駐遠征登記船長。');
+      if(!badge)this.flightError('請先進入'+voyageLabel+'登記船長。');
       else this.prepare().then(()=>this.conn.start({type:'fly',badge})).catch(errorScreen);
     }else if(Number.isInteger(this.reference)&&this.reference>=0&&this.reference<=anchors.length){
       this.act('observe',this.direction?({star:'catalog',galaxy:'far',quasar:'deep'})[this.direction[0]]:this.reference?'deep':'model');
@@ -105,7 +109,7 @@ class App{
   flightError(text){
     this.overlay='sortieError';
     this.over.innerHTML=sheets.modal('任務暫停','FLIGHT DECK',`<p>${esc(text)}</p>
-      <button class="primary" data-act="home">返回常駐遠征</button>`,'',false);
+      <button class="primary" data-act="home">返回${voyageLabel}</button>`,'',false);
   }
   save(){
     try{localStorage.setItem(key,JSON.stringify(this.prefs))}catch{}
@@ -268,7 +272,7 @@ class App{
     document.body.classList.remove('looking');this.stack=[];this.overlay='';this.over.replaceChildren();this.input.clear();
   }
   close(){
-    if(this.overlay==='observe'&&this.reference>=0&&networkURL){location.replace('voyage/?sector='+this.reference);return}
+    if(this.overlay==='observe'&&this.reference>=0&&(networkURL||webEdition)){location.replace('voyage/?sector='+this.reference);return}
     if(this.overlay==='sortieError')return this.act('home');
     if(['lost','loading'].includes(this.overlay))return;
     if(['room','retry','connecting'].includes(this.overlay)){this.act('leave');return}

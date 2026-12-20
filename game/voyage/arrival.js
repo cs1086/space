@@ -1,3 +1,4 @@
+import {webEdition,voyageLabel} from '../edition.js';
 import {textures} from '../graphics/assets.js';
 import {Weather} from '../graphics/weather.js';
 import {Landing} from '../graphics/landing.js';
@@ -69,7 +70,7 @@ export function finale(g){
   else if(!me&&them?.helps)trace='這位開拓者曾在危急時出手救你。';
   if(!me&&them?.steals)trace+='你們也曾因背叛決裂。';
   if(!me&&them?.kills)trace+='你的飛船曾被對方擊毀 '+them.kills+' 次。';
-  return `<div class="eyebrow">${g.training?'演習結果':'全服結局'}　/　${code(GOAL)}</div>
+  return `<div class="eyebrow">${g.training?'演習結果':webEdition?'個人結局':'全服結局'}　/　${code(GOAL)}</div>
     <h2>${me?'你率先著陸了':'移居地已確認'}</h2>
     <p>${nameOf(g,champ)} 在第 ${number(duration(g))} 天降落雲岬。座標已傳回每艘船，這次遠征到此結束。</p>
     ${trace?`<p class="note">${trace}</p>`:''}
@@ -87,5 +88,5 @@ export function finale(g){
       ${button('tab','events','回顧宇宙廣播')}
       ${button('captain',champ,'查看開拓者檔案')}
       ${lastReport(g)?button('report','','回顧首領戰報'):''}
-      ${g.training?'<a href="voyage/" class="mild">返回常駐遠征</a>':''}</div>`;
+      ${g.training?`<a href="voyage/" class="mild">返回${voyageLabel}</a>`:''}</div>`;
 }

@@ -1,3 +1,4 @@
+import {voyageLabel} from '../edition.js';
 import {exercises,trainingPath,isBoss} from './exercises.js';
 import {button} from './components.js';
 import {lastReport} from './replay.js';
@@ -6,10 +7,10 @@ export function menu(g){
   const entries=Object.entries(exercises);
   const card=([key,lesson])=>`<a class="lesson ${g.training===key?'again':''}" href="${trainingPath(key)}">
      <b>${g.training===key?'重來　':''}${lesson.title}　↗</b><span>${lesson.sub}</span></a>`;
-  return `<p>這裡的船長由電腦操控。每次演習都有自己的宇宙和資源，不計入常駐遠征。重新整理、離開或斷線會重設演習。</p>
+  return `<p>這裡的船長由電腦操控。每次演習都有自己的宇宙和資源，不計入${voyageLabel}。重新整理、離開或斷線會重設演習。</p>
     <div class="lessonGrid">${entries.slice(0,7).map(card).join('')}</div>
     <h3>高難度首領</h3><div class="lessonGrid">${entries.slice(7).map(card).join('')}</div>
-    <div class="stack">${g.training?'<a class="main" href="voyage/">返回常駐遠征　→</a>':button('close','','返回','secondary')}</div>`;
+    <div class="stack">${g.training?`<a class="main" href="voyage/">返回${voyageLabel}　→</a>`:button('close','','返回','secondary')}</div>`;
 }
 function outcome(g){
   const p=g.me,k=g.training;
@@ -36,5 +37,5 @@ export function briefing(g){
       ${k==='mercy'?button('captain',2,done?'回顧與白鯨的經歷':'查看白鯨的賠償','mild'):''}
       ${watch?button('watchList','','查看守港委託','mild'):''}
       ${done?`<div class="responses"><a href="${trainingPath(k)}" class="mild">再來一次</a>
-        <a href="voyage/" class="secondary">常駐遠征 ↗</a></div>`:''}</section>`;
+        <a href="voyage/" class="secondary">${voyageLabel} ↗</a></div>`:''}</section>`;
 }

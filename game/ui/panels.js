@@ -1,3 +1,4 @@
+import {voyageLabel} from '../edition.js';
 import {
   MODES,NODE,PRESETS,MODULES,COLOURS,fmtTime,maxFuel,maxPower,describe,isFinal,has,launchLeft,launchWindow
 } from '../core/world.js';
@@ -98,7 +99,7 @@ export function results(g,online,host){
   const p=g.self,win=g.winners.includes(p.id),practice=g.mode==='practice';
   const winners=g.winners.map(id=>esc(g.map[id].name)).join('、');
   const heading=g.receipt?'登月任務完成':practice?'地月試飛完成':win?'你找到了新家園':'航窗已關閉';
-  const note=g.receipt?'已在月球南極精煉水冰，常駐貨艙 +'+g.receipt.amount+'。'+(g.receipt.first?'首次登月獲得 1 枚維修核心。':''):practice?'已降落月球南極，完成水冰精煉。':winners+' '+g.result+'。';
+  const note=g.receipt?'已在月球南極精煉水冰，遠征貨艙 +'+g.receipt.amount+'。'+(g.receipt.first?'首次登月獲得 1 枚維修核心。':''):practice?'已降落月球南極，完成水冰精煉。':winners+' '+g.result+'。';
   const rows=[...g.map].sort((a,b)=>b.progress-a.progress||a.id-b.id);
   return `<div class="resultCover">
     <section class="pane resultSheet">
@@ -110,6 +111,6 @@ export function results(g,online,host){
         <span>${g.winners.includes(q.id)?'率先落地':describe(q)} ${ico('next')}</span></button>`).join('')}</div>`:''}
       <button class="resultRoute" data-act="report" data-value="${p.id}">${ico('map')} <b>航程紀錄</b><span>${p.completed.map(k=>NODE[k].name).join('　›　')||'仍在地球'}</span></button>
       <div class="signOff">${g.sortie?'':`<button class="secondary" data-act="home">返回主選單</button>`}
-        ${online&&!host?'<span>等候房主開啟下一局</span>':`<button class="primary" data-act="rematch">${g.sortie?'返回常駐遠征':practice?'進入快速競速':online?'回到準備室':'再飛一局'} ${ico('arrow')}</button>`}</div>
+        ${online&&!host?'<span>等候房主開啟下一局</span>':`<button class="primary" data-act="rematch">${g.sortie?'返回'+voyageLabel:practice?'進入快速競速':online?'回到準備室':'再飛一局'} ${ico('arrow')}</button>`}</div>
     </section></div>`;
 }

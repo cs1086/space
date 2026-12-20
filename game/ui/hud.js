@@ -1,3 +1,4 @@
+import {voyageLabel} from '../edition.js';
 import {
   NODE,SITES,COLOURS,MODES,phaseName,fmtTime,norm,maxFuel,maxPower,clamp,isFinal,launchWindow,
   launchLeft,waterAt,tideClosed,closestSite,noticeOfFlood,boundary,describe
@@ -178,7 +179,7 @@ export class Cockpit{
     const loc=phase==='cruise'?'飛往'+NODE[p.to].name:phase==='land'?NODE[p.node].name+' · 著陸':phase==='ground'?'地球 · 博卡奇卡':phase==='station'?NODE[p.node].name:phaseName[phase];
     change('loc',loc);
     const place=1+g.map.filter(q=>q.progress>g.map[p.id].progress+.00001).length;
-    change('rank',g.sortie?'常駐遠征':mode==='practice'?'地月試飛':g.map.length===1?'單人探勘':'第 '+place+' 名');
+    change('rank',g.sortie?voyageLabel:mode==='practice'?'地月試飛':g.map.length===1?'單人探勘':'第 '+place+' 名');
     change('roster',g.map.length===1?'':'/ '+g.map.length);
     change('elapsed',fmtTime(g.clock));
     const takeoff=phase==='ground'||phase==='fit';

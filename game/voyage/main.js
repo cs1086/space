@@ -1,3 +1,4 @@
+import {webEdition,browserChannel,voyageLabel} from '../edition.js';
 import {newest,record,GLOBAL_PAGE,PERSONAL_PAGE,readPage,receivePage} from './archive.js';
 import {ledgerClick,showShared} from './reckoning.js';
 import {escortName,seats} from './auxiliary.js';
@@ -42,7 +43,7 @@ class World{
     this.busy=false;this.auth=false;this.orders={};this.retries=0;this.stack=[];this.paging=0;this.past=null;this.chunk=0;
     this.cabin=new Cabin();
     this.training=exerciseId(new URL(location.href).searchParams.get('training'));
-    this.badge=this.training?null:localRead(badgeKey);
+    this.badge=this.training||webEdition?null:localRead(badgeKey);
     if(this.training){
       document.title='演習 · '+exercises[this.training].title;
       el('start').querySelector('h1').textContent='單人演習';
@@ -120,6 +121,11 @@ class World{
     const pair=namePair(el('name').value);
     if(!pair){el('entryNote').textContent='名稱請用 1 到 12 個中英文字或數字，可含空格、短橫線和底線。';return}
     this.enrolling=pair.name;
+    if(webEdition){
+      this.modal('建立個人遠征',`<p>你的船長名稱是「<strong class="gold">${esc(pair.name)}</strong>」。出發後就不能改名。</p>
+        <p>這是單人世界，進度只保存在這台裝置的瀏覽器。清除網站資料或關閉無痕視窗會失去進度。多人主機另外建檔。</p>
+        <div class="stack">${button('enroll','','確認並出發','main')}${button('close','','返回修改','secondary')}</div>`);return;
+    }
     this.modal('確定船長名稱',`<p>將以「<strong class="gold">${esc(pair.name)}</strong>」加入這個世界。名稱會出現在所有人的星圖、廣播和排行榜上，登記後無法修改。</p>
       <p>船長憑證會儲存在此瀏覽器。進入後可點選右上角名稱備份。</p><div class="stack">${button('enroll','','永久登記並出發','main')}${button('close','','返回修改','secondary')}</div>`);
   }
@@ -130,7 +136,7 @@ class World{
       el('entryNote').innerHTML='常駐世界需要伺服器。請在遊戲資料夾執行「開始遊戲.command」或「Start-Local.cmd」。<a class="main" href="http://127.0.0.1:4178/voyage/">進入本機宇宙　→</a>';
       return;
     }
-    const ws=this.ws=new WebSocket((location.protocol==='https:'?'wss':'ws')+'://'+location.host+(this.training?'/training/'+this.training:'/universe'));
+    const ws=this.ws=webEdition?browserChannel({training:this.training}):new WebSocket((location.protocol==='https:'?'wss':'ws')+'://'+location.host+(this.training?'/training/'+this.training:'/universe'));
     ws.onopen=()=>{
       if(ws!==this.ws)return;
       this.retries=0;this.busy=false;this.auth=false;
@@ -138,6 +144,7 @@ class World{
       this.send({type:'updates'});
       if(this.memorial)return;
       if(this.training){el('entryNote').textContent='準備演習中…';return}
+      if(webEdition&&ws.saved)this.badge='single';
       if(this.badge){
         el('entryNote').textContent='正在接回原船…';
         this.send({type:'resume',badge:this.badge,visible:!document.hidden});
@@ -148,7 +155,19 @@ class World{
       const msg=JSON.parse(e.data);
       this.message(msg);
     };
-    ws.onerror=()=>{};
+    ws.onerror=e=>{
+      if(!webEdition||this.ws!==ws)return;
+      el('network').textContent='個人存檔未開啟';
+      el('entryNote').textContent=e.message;
+      el('entry').hidden=false;
+      el('register').hidden=true;
+      if(this.entered)this.toast(e.message,true);
+    };
+    ws.onsaveerror=()=>{
+      el('network').textContent='存檔失敗';
+      this.saveFailed=true;
+      this.toast('存檔寫入失敗，請檢查可用空間。未存的進度在離開後會消失。',true);
+    };
     ws.onclose=()=>{
       if(ws!==this.ws)return;
       this.auth=false;this.busy=false;
@@ -172,7 +191,7 @@ class World{
           if(this.stacked)scrollTo(0,0);
         }
         const crew=m.players.length,active=m.players.filter(q=>q.online).length;
-        el('network').textContent=this.training?'電腦 '+(active-1)+' 艘':active+' 人在線';
+        el('network').textContent=this.training?'電腦 '+(active-1)+' 艘':webEdition?(this.saveFailed?'存檔失敗':'單人世界'):active+' 人在線';
         put('summary',`<div><b>${crew}</b><small>登記船長</small></div><div><b>${code(m.meta.frontier)}</b><small>開拓前線</small></div>
           <div><b>${Math.floor(((m.meta.finish||m.now)-m.meta.epoch)/m.meta.period)+1}</b><small>${m.meta.period===DAY?'遠征天數':'測試天數'}</small></div>`);
         if(m.meta.winner&&!this.entered){
@@ -211,7 +230,8 @@ class World{
         this.book.clear();newest(this.book,m.recent,PERSONAL_PAGE);
         this.moreJournal=m.recent.length===60;
         this.away=m.away;this.auth=true;this.busy=false;
-        if(m.badge){
+        if(webEdition&&!this.training)this.badge='single';
+        else if(m.badge){
           this.badge=m.badge;
           if(!localWrite(badgeKey,m.badge))this.toast('無法自動儲存，請點選船長名稱備份憑證。',true);
         }else if(this.restoring){
@@ -393,6 +413,13 @@ class World{
     if(k==='close'){dialog.close();return}
     if(k==='lessons'||this.training&&k==='identity'){this.modal('單人演習',menu(this));dialog.classList.add('wide');return}
     if(k==='manual'){this.modal('遠征手冊',manual);return}
+    if(webEdition&&k==='identity'&&p){
+      this.modal('個人遠征',`<p>船長　<strong class="gold">${esc(p.name)}</strong></p>
+        <p>領地、船貨和航程保存在這個瀏覽器。回到本頁可以繼續航行。清除網站資料或結束無痕瀏覽，會一併刪除進度。</p>
+        <p>想體驗護航、密約或背叛，可以挑一場演習。與其他玩家共用宇宙需要多人主機，存檔分開。</p>
+        <div class="stack">${button('lessons','','挑戰演習','mild')}<a href="guide.html#multiplayer" class="secondary">多人連線說明 ↗</a>${button('close','','返回遠征','main')}</div>`);return;
+    }
+    if(webEdition&&['restore','resume','forget','logout','backup','downloadKey'].includes(k))return;
     if(k==='identity'&&p){
       this.modal('船長身分',`<p>永久名稱　<strong class="gold">${esc(p.name)}</strong>　#${p.id}</p>
         <p>憑證只用於返回同一個世界。請私下備份，拿到憑證的人可以控制你的船。清除瀏覽器資料或換裝置需要這組憑證。</p>
@@ -484,17 +511,21 @@ class World{
     if(k==='transmit'){dialog.close();this.command('signal',{kind:v});return}
     if(ledgerClick(this,k,v)||boxClick(this,k,v)||watchClick(this,k,v)||plotClick(this,k,v))return;
     if(this.training&&(k==='flight'||k==='takeoff')){
-      this.modal('前往常駐遠征','<p>3D 登月任務會綁定正式船長。離開演習後，請由常駐遠征的地球發射港出發。</p><a class="main" href="voyage/">返回常駐遠征</a>');return;
+      this.modal('前往'+voyageLabel,`<p>登月任務會綁定船長。離開演習後，請由${voyageLabel}的地球發射港出發。</p><a class="main" href="voyage/">返回${voyageLabel}</a>`);return;
     }
     if(k==='flight'){
-      this.modal('從地球飛往月球',`<p>在博卡奇卡發射場整備飛船，穿越大氣層，降落月球南極精煉水冰。約需 3 分鐘，能隨時中止並回港。</p>
+      if(document.body.classList.contains('flat')){
+        this.modal('改用星圖前往月球',`<p>此裝置目前無法載入 3D 天體。你仍可從星圖前往月球南極，精煉水冰並佔領月球。</p>
+          <div class="stack">${button('moonRoute','','在星圖選擇月球','main')}${button('close','','返回','secondary')}</div>`);return;
+      }
+      this.modal('從地球飛往月球',`<p>在博卡奇卡發射場整備飛船，穿越大氣層，降落月球南極精煉水冰。約需 3 分鐘，能隨時中止並回港。${webEdition?'若意外中斷，請在兩分鐘內接回。':''}</p>
         <p class="gold">完成採冰可帶回 12 至 36 貨物，每過一個導航環多 2 份，最多裝滿貨艙。首次完成另得維修核心。</p>
         <p>按 Q 上車，F 啟動導航，抵達 07 發射台後按 E 登船。觸控裝置請使用畫面按鈕。</p>
         <div class="stack">${button('takeoff','','前往發射場','main')}${button('moonRoute','','改用星圖前往月球','secondary')}</div>`);return;
     }
     if(k==='moonRoute'){dialog.close();this.locate(0,'moon');return}
     if(k==='takeoff'){
-      if(!this.badge||localRead(badgeKey)!==this.badge){this.toast('請先備份船長憑證，再用同一瀏覽器接回原船。',true);return}
+      if(!this.badge||(!webEdition&&localRead(badgeKey)!==this.badge)){this.toast('請先備份船長憑證，再用同一瀏覽器接回原船。',true);return}
       location.assign('index.html?flight=moon');return;
     }
     if(k==='endFlight'){

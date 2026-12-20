@@ -1,10 +1,18 @@
 # 最後航窗　Last Window
 
+**[直接開始遊戲](https://cs1086.github.io/space/)**　·　[個人遠征](https://cs1086.github.io/space/voyage/)　·　[挑戰密約](https://cs1086.github.io/space/voyage/?training=raid)　·　[圖解玩法](https://cs1086.github.io/space/guide.html)　·　[下載多人主機](https://github.com/cs1086/space/archive/refs/heads/main.zip)
+
 地球撐不下去了。所有船長往同一顆移居星出發，只有第一位在雲岬落地的人能贏。你可以替別人守港，也能在他離線時奪走星港。名字永遠不變，曾經救過你、背叛你、原諒過你的人，都查得到那段往事。
 
-[![圖解玩法，白鯨把懸賞自己的錢匯給了你](screens/guide.jpg)](guide.html)
+[![圖解玩法，白鯨把懸賞自己的錢匯給了你](screens/guide.jpg)](https://cs1086.github.io/space/guide.html)
 
-## 開始玩
+## 瀏覽器直接玩
+
+GitHub Pages 提供三種 3D 飛行、十場獨立演習與一份個人遠征。個人世界自動保存在這台裝置的瀏覽器中，離線期間仍會累計收入與蓄能。清除網站資料或結束無痕瀏覽，進度會消失。同一時間只能用一個分頁操作存檔。一般星圖航行可接續。3D 地月飛行意外中斷時，兩分鐘內可從個人遠征接回，逾時回到發射港。
+
+想和朋友共用宇宙、查真人排行榜或互相追殺，請使用[多人主機](https://cs1086.github.io/space/guide.html#multiplayer)。多人世界與網頁個人世界各自存檔。下方 127.0.0.1 網址在啟動自己的主機後才會生效。
+
+## 下載與多人連線
 
 解壓縮到有寫入權限的資料夾，保留整個目錄。遊戲、字型、素材與主機程式已打包。一般遊玩不需安裝 npm 套件或連上外部帳號。
 
@@ -20,26 +28,28 @@
 
 ### 三件值得先試的事
 
-1. [他的錢，你的懸賞](http://127.0.0.1:4178/voyage/?training=mercy)　點「查看白鯨的賠償」。你曾經救他，他卻獨吞貨物。36 份賠償已經入帳。原諒他的話，可以看他接下來做什麼。拿錢懸賞他，記得留意廣播。
-2. [最後一個座位](http://127.0.0.1:4178/voyage/?training=raid)　點「集結挑戰」、加入、封艙。兩個隊友已經接盾和炮擊，你可以先選支援。破盾後，看看密約的目標和承諾的期限，再決定要不要簽字。
+1. [他的錢，你的懸賞](https://cs1086.github.io/space/voyage/?training=mercy)　點「查看白鯨的賠償」。你曾經救他，他卻獨吞貨物。36 份賠償已經入帳。原諒他的話，可以看他接下來做什麼。拿錢懸賞他，記得留意廣播。
+2. [最後一個座位](https://cs1086.github.io/space/voyage/?training=raid)　點「集結挑戰」、加入、封艙。兩個隊友已經接盾和炮擊，你可以先選支援。破盾後，看看密約的目標和承諾的期限，再決定要不要簽字。
 3. [常駐遠征](http://127.0.0.1:4178/)　直接進入同一世界，沒有開房步驟。取完永久暱稱，**先點船長名，下載私人憑證**。從地球前往月球，或進入「親自駕船登月」。第一次水冰任務能交 12 份物資，佔領沒有主人的月球。
 
 演習每次都建立獨立的記憶體世界，使用電腦對手，不用取名。重整、離線或離開會清除演習。常駐遠征、獨立 3D 短局、演習三者的存檔分開。從常駐地球發射港啟動的地月飛行會把登月成果帶回原船。
 
 ### 演習索引
 
+以下連結都能直接在 GitHub Pages 上遊玩。
+
 | 入口 | 你要決定的事 |
 | --- | --- |
-| [兩個人，一艘失聯船](http://127.0.0.1:4178/voyage/?training=pact) | 守約平分還是獨吞。兩人都獨吞可能同歸於盡。 |
-| [月球的新主人](http://127.0.0.1:4178/voyage/?training=watch) | 接下委託、精煉水冰，守港領酬或付錢奪港。 |
-| [他的錢，你的懸賞](http://127.0.0.1:4178/voyage/?training=mercy) | 接受和解或把賠償送上懸賞榜。 |
-| [停火是假消息](http://127.0.0.1:4178/voyage/?training=ambush) | 反擊、護盾、逃跑與打撈殘骸。 |
-| [黑盒的代價](http://127.0.0.1:4178/voyage/?training=convoy) | 接受護航或拿全額。留意 20 秒脈衝和護盾時機。 |
-| [最後一個座位](http://127.0.0.1:4178/voyage/?training=raid) | 三人先破盾，再簽密約、揭穿或開戰。 |
-| [裂潮王](http://127.0.0.1:4178/voyage/?training=ice) | 破盾後接盾和開炮的船長必須換崗。 |
-| [永夜母巢](http://127.0.0.1:4178/voyage/?training=brood) | 四人隊要三種職務兼備。 |
-| [深淵巨鯨](http://127.0.0.1:4178/voyage/?training=whale) | 八人精準供電，多一格也會受傷。 |
-| [最後一次降落](http://127.0.0.1:4178/voyage/?training=finish) | 比對手快到雲岬，還要親自下令降落。 |
+| [兩個人，一艘失聯船](https://cs1086.github.io/space/voyage/?training=pact) | 守約平分還是獨吞。兩人都獨吞可能同歸於盡。 |
+| [月球的新主人](https://cs1086.github.io/space/voyage/?training=watch) | 接下委託、精煉水冰，守港領酬或付錢奪港。 |
+| [他的錢，你的懸賞](https://cs1086.github.io/space/voyage/?training=mercy) | 接受和解或把賠償送上懸賞榜。 |
+| [停火是假消息](https://cs1086.github.io/space/voyage/?training=ambush) | 反擊、護盾、逃跑與打撈殘骸。 |
+| [黑盒的代價](https://cs1086.github.io/space/voyage/?training=convoy) | 接受護航或拿全額。留意 20 秒脈衝和護盾時機。 |
+| [最後一個座位](https://cs1086.github.io/space/voyage/?training=raid) | 三人先破盾，再簽密約、揭穿或開戰。 |
+| [裂潮王](https://cs1086.github.io/space/voyage/?training=ice) | 破盾後接盾和開炮的船長必須換崗。 |
+| [永夜母巢](https://cs1086.github.io/space/voyage/?training=brood) | 四人隊要三種職務兼備。 |
+| [深淵巨鯨](https://cs1086.github.io/space/voyage/?training=whale) | 八人精準供電，多一格也會受傷。 |
+| [最後一次降落](https://cs1086.github.io/space/voyage/?training=finish) | 比對手快到雲岬，還要親自下令降落。 |
 
 ## 常駐遠征
 
@@ -119,6 +129,7 @@ npm test
 npm start
 ```
 
+- `npm run pages` 產生靜態網站 `.pages/space`，可用一般 HTTP 伺服器從 `.pages` 預覽 `/space/` 路徑。`gh-pages` 分支只存發布檔，`main` 包含原始碼和區網版。靜態版透過 sql.js 在瀏覽器執行 SQLite，使用 IndexedDB 保存個人遠征。演習每次都從全新的記憶體資料庫開始。
 - `npm run trial` 啟動獨立加速主機，`npm run backup` 手動備份標準世界。
 - `npm run years -- 160` 推算長期節奏。`npm run balance -- 100 381201` 跑三種短局的自動飛行。
 - `node tools/traffic.mjs 500 96 36` 測試 500 名船長、96 條模擬連線的廣播成本。`node tools/loopback.mjs 500 96` 以真正的本機 WebSocket 測試同步。

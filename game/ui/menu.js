@@ -1,3 +1,4 @@
+import {webEdition,voyageLabel} from '../edition.js';
 import {MODES} from '../core/world.js';
 import {ico,iconButton,byId,esc,keycap} from './icons.js';
 export const modeDesc={
@@ -10,7 +11,7 @@ export function menu(prefs){
   return `<main class="menu">
     <header class="topbar">
       <div class="brand"><img src="play/orbit.svg" alt=""><div><b>航窗計畫</b><small>PROJECT 07</small></div></div>
-      <nav><a class="voyageLink" href="voyage/index.html"><i></i> 常駐遠征 ${ico('next')}</a>${iconButton('audio',prefs.audio?'audio':'silent',prefs.audio?'靜音':'開啟音效') + iconButton('settings','settings','設定') + iconButton('fullscreen','fullscreen','全螢幕','screenSwitch')}</nav>
+      <nav><a class="voyageLink" href="voyage/index.html"><i></i> ${voyageLabel} ${ico('next')}</a>${iconButton('audio',prefs.audio?'audio':'silent',prefs.audio?'靜音':'開啟音效') + iconButton('settings','settings','設定') + iconButton('fullscreen','fullscreen','全螢幕','screenSwitch')}</nav>
     </header>
     <section class="home">
       <div class="titleBlock">
@@ -23,7 +24,7 @@ export function menu(prefs){
         <div class="modes" role="group" aria-label="航程">${Object.entries(MODES).map(([key,m])=>`<button data-act="mode" data-value="${key}" aria-pressed="${key===mode}"><b>${m.name}</b><small>${m.time}</small></button>`).join('')}</div>
         <div class="modeSummary">${modeDesc[mode]}</div>
         <div class="startRow"><button class="primary" data-act="start">開始飛行 ${ico('arrow')}</button>
-        <button class="secondary" data-act="lobby">${ico('group')} 連線大廳</button></div>
+        <button class="secondary" data-act="lobby">${ico('group')} ${webEdition?'挑戰演習':'連線大廳'}</button></div>
         <div class="crew"><span>${crewText(prefs)}</span><button data-act="crew">調整</button></div>
       </div>
     </section>

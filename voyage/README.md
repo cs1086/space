@@ -2,7 +2,9 @@
 
 **讓所有船長共用一個宇宙，打一場約一年的遠征。** 真正值得驗證的是，玩家第二次遇見同一位船長時，會不會因為上次那筆救命之恩、那場背叛，改掉這次的決定。
 
-[開始遠征](http://127.0.0.1:4178/voyage/)　·　[圖解指南](../guide.html)　·　[調整人數與航程做試算](study.html)　·　[安裝和備份](../README.md)
+[網頁版個人遠征](https://cs1086.github.io/space/voyage/)　·　[圖解指南](https://cs1086.github.io/space/guide.html)　·　[調整人數與航程做試算](https://cs1086.github.io/space/voyage/study.html)　·　[安裝和備份](../README.md)
+
+這份規則以多人主機為準。GitHub Pages 版提供一份保存在瀏覽器的單人進度與十場電腦演習，不連接真人伺服器。要和朋友共用排行榜與領地，請使用[區網主機](https://cs1086.github.io/space/guide.html#multiplayer)。
 
 ## 一段能在遊戲內發生的故事
 

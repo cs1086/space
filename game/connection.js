@@ -1,5 +1,6 @@
+import {webEdition,browserChannel} from './edition.js';
 import {clamp,mix} from './core/world.js';
-export const networkURL=location.protocol==='http:'||location.protocol==='https:'?(location.protocol==='https:'?'wss://':'ws://')+location.host+'/room':null;
+export const networkURL=!webEdition&&(location.protocol==='http:'||location.protocol==='https:')?(location.protocol==='https:'?'wss://':'ws://')+location.host+'/room':null;
 const key='flight.seat.v1';
 export class Connection{
   constructor(notify){
@@ -27,11 +28,11 @@ export class Connection{
   }
   connect(){
     if(this.stopped)return;
-    if(!networkURL){this.notify('error','請使用房主的連線網址進入遊戲');return}
+    if(!networkURL&&!(webEdition&&this.sortie)){this.notify('error','請使用房主的連線網址進入遊戲');return}
     if(this.ws)this.ws.close();
-    const ws=this.ws=new WebSocket(this.sortie?networkURL.replace(/\/room$/,'/universe'):networkURL);
+    const ws=this.ws=webEdition?browserChannel({flight:true}):new WebSocket(this.sortie?networkURL.replace(/\/room$/,'/universe'):networkURL);
     clearTimeout(this.waiting);clearInterval(this.beat);
-    this.waiting=setTimeout(()=>{if(this.ws===ws&&ws.readyState===0)ws.close()},5200);
+    if(!webEdition)this.waiting=setTimeout(()=>{if(this.ws===ws&&ws.readyState===0)ws.close()},5200);
     ws.onopen=()=>{
       if(this.ws!==ws)return;
       this.beat=setInterval(()=>this.ping(),4000);
@@ -82,7 +83,8 @@ export class Connection{
         this.stop(false);this.notify('error',this.sortie?'伺服器無法連線，請回常駐遠征確認連線':'伺服器無法連線，請確認房主仍在執行遊戲');
       }
     };
-    ws.onerror=()=>{};
+    ws.onerror=e=>{if(webEdition&&this.ws===ws)this.notify('error',e.message)};
+    ws.onsaveerror=()=>this.notify('error','瀏覽器無法寫入存檔，請檢查裝置的可用空間。');
   }
   sample(){
     const s=this.current,a=this.previous;

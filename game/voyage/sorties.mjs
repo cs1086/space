@@ -1,4 +1,4 @@
-import {randomInt} from 'node:crypto';
+import {randomInt} from '#voyage-platform';
 import {createGame,command,setInput,advance,viewFor} from '../core/game.js';
 import {emptyInput} from '../core/world.js';
 import {Rule} from './store.mjs';

@@ -4,9 +4,18 @@
   "version": "0.1.0",
   "type": "module",
   "description": "最後航窗　地球撤離與星際競速",
-  "engines": { "node": ">=22.13.0 <23 || >=23.4.0" },
+  "engines": {
+    "node": ">=22.13.0 <23 || >=23.4.0"
+  },
+  "imports": {
+    "#voyage-platform": {
+      "browser": "./game/pages/platform.js",
+      "default": "./game/voyage/platform.mjs"
+    }
+  },
   "scripts": {
     "build": "node tools/build.mjs",
+    "pages": "node tools/pages.mjs",
     "start": "node play/host.cjs",
     "backup": "node tools/backup.mjs",
     "dev": "node tools/build.mjs && node game/host/server.mjs",
@@ -20,6 +29,7 @@
     "ws": "8.23.4"
   },
   "devDependencies": {
-    "esbuild": "0.28.2"
+    "esbuild": "0.28.2",
+    "sql.js": "1.17.0"
   }
 }
