@@ -64,7 +64,7 @@ export function help(){
 }
 export function credits(){
   return modal('製作與資料來源','CREDITS',`
-    <p>《最後航窗》是一款原創科幻競速遊戲，發射場以德州博卡奇卡為靈感。2086 年的災難、飛船、超光速航法、裂隙與候選星均為虛構。</p>
+    <p>《貓哥星滅》是一款原創科幻競速遊戲，發射場以德州博卡奇卡為靈感。2086 年的災難、飛船、超光速航法、裂隙與候選星均為虛構。</p>
     <div class="manual">
     <div><h3>地球與月面</h3><p>NASA Earth Observatory · Blue Marble / Black Marble。NASA GSFC · LRO / SVS 月球與銀河。雲層由 Solar System Scope 提供，依 CC BY 4.0 進行合成與光照調整。</p></div>
     <div><h3>地表與深空</h3><p>USGS 3DEP、Texas Geographic Information Office、USDA-FSA NAIP。太陽系天體來自 NASA / VTAD、JPL-Caltech 與 GSFC。近地設施、低空地貌和月球基地為遊戲化重建。</p></div>

@@ -31,15 +31,19 @@ for(const file of ['play/orbit.svg','play/game.css','voyage/world.css','voyage/s
 for(const [dir,allowed] of [['play/assets',/^[a-z0-9]+\.js$/],['screens',/^[a-z]+\.jpg$/]]){
   for(const f of readdirSync(dir))if(allowed.test(f))copy(dir+'/'+f);
 }
-for(const f of ['barlow/BarlowCondensed-SemiBold.ttf','barlow/OFL.txt','noto/LastWindow.woff2','noto/OFL.txt','three-LICENSE.txt','ws-LICENSE.txt'])copy('play/vendor/'+f);
+for(const f of ['barlow/BarlowCondensed-SemiBold.ttf','barlow/OFL.txt','noto/GameTitle.woff2','noto/OFL.txt','three-LICENSE.txt','ws-LICENSE.txt'])copy('play/vendor/'+f);
 for(const ext of ['js','wasm'])copy('node_modules/sql.js/dist/sql-wasm.'+ext,'play/vendor/sql-wasm.'+ext);
 for(const doc of ['LICENSE','AUTHORS'])copy('node_modules/sql.js/'+doc,'play/vendor/sql-'+doc+'.txt');
 html('index.html',[['</title>',`</title>
 <meta name="description" content="駕駛飛船離開地球。展開 3D 星際競速，或與電腦船長合作、背叛、爭奪最後一個逃生席位。">
-<meta property="og:title" content="最後航窗 · LAST WINDOW">
+<meta property="og:title" content="貓哥星滅 · MAOGE XINGMIE">
 <meta property="og:description" content="從地球發射，穿越黑洞。八艘船，一個逃生艙。">
 <meta property="og:url" content="${app}">
-<meta property="og:image" content="${app}screens/rift.jpg">`]]);
+<meta property="og:image" content="${app}screens/title.jpg">
+<meta property="og:image:width" content="1440">
+<meta property="og:image:height" content="756">
+<meta property="og:image:alt" content="貓哥星滅，逐光號飛越地球軌道">
+<meta name="twitter:card" content="summary_large_image">`]]);
 html('voyage/index.html',[
   [/常駐遠征/g,'個人遠征'],['LIVE UNIVERSE　 /　常駐世界測試版','SOLO UNIVERSE　 /　單人存檔'],
   ['地球即將毀滅。所有船長共用這片宇宙，<br>第一個抵達移居地的人，將決定人類的未來。','從地球出發，找到人類的新家。<br>進度存在這個瀏覽器，可隨時回來續玩。'],

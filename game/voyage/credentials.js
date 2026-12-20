@@ -1,5 +1,6 @@
 // These files stay on the player's device. A returned badge grants full
 // control of this ship. Never include it in a URL, a broadcast or a log.
+// This format ID must still match credentials issued before the rename.
 const type='last-window.captain.v1';
 const valid=s=>typeof s==='string'&&/^[a-zA-Z0-9_-]{43}$/.test(s);
 
@@ -8,7 +9,7 @@ export function saveCredential(g){
   const file={type,epoch:g.world.meta.epoch,host:location.host,name:g.me.name,badge:g.badge};
   const url=URL.createObjectURL(new Blob([JSON.stringify(file,null,2)],{type:'application/json'}));
   const a=document.createElement('a');
-  a.download='最後航窗-'+g.me.name+'-私人憑證.json';
+  a.download='貓哥星滅-'+g.me.name+'-私人憑證.json';
   a.href=url;document.body.append(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),30000);
 }

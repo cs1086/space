@@ -7,5 +7,5 @@ if ! command -v node >/dev/null 2>&1 || ! node -e 'const [major,minor]=process.v
   read -r "?按 Return 關閉視窗 "
   exit 1
 fi
-printf '%s\n' '將在本機開啟最後航窗。遊戲期間請保留這個視窗。'
+printf '%s\n' '將在本機開啟《貓哥星滅》。遊戲期間請保留這個視窗。'
 exec node play/host.cjs --open "$@"

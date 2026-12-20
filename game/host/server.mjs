@@ -15,7 +15,7 @@ server.http.on('error',e=>{
 });
 server.http.listen(port,lan?'0.0.0.0':'127.0.0.1',()=>{
   const p=server.http.address().port;
-  console.log('最後航窗　http://127.0.0.1:'+p+'/index.html　3D 試飛與短局');
+  console.log('貓哥星滅　http://127.0.0.1:'+p+'/index.html　3D 試飛與短局');
   if(world){
     console.log('常駐宇宙　http://127.0.0.1:'+p+'/voyage/　'+(server.universe.store.period===120000?'測試時鐘，每 2 分鐘蓄能':'實時蓄能，每 24 小時一格'));
     console.log('世界存檔　'+path);

@@ -1,5 +1,5 @@
 @font-face{font-family:Barlow;src:url(vendor/barlow/BarlowCondensed-SemiBold.ttf) format('truetype');font-weight:100 1000;font-display:swap}
-@font-face{font-family:Last;src:url(vendor/noto/LastWindow.woff2) format('woff2');font-weight:100 1000;font-display:swap}
+@font-face{font-family:OrbitTitle;src:url(vendor/noto/GameTitle.woff2) format('woff2');font-weight:100 900;font-display:swap}
 :root{--gold:#ffb25e;--pale:#ffe7c6;--cyan:#87e3fc;--white:#f3f8ff;--gray:#aabccb;--bg:#060d18;--red:#ff957f;--mint:#86ecc5;--line:#bddafa38;--corner:polygon(0 0,calc(100% - 13px) 0,100% 13px,100% 100%,13px 100%,0 calc(100% - 13px));--tech:Barlow,Arial,sans-serif;--sans:"PingFang TC","Heiti TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;--edge:clamp(24px,4.5vmin,66px);font:15px var(--sans);color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body,html{width:100%;height:100%;overflow:hidden;margin:0;background:var(--bg);color:var(--white);touch-action:none;overscroll-behavior:none;-webkit-user-select:none;user-select:none}
@@ -27,7 +27,7 @@ button,a,select,input,.menu,.modal,.pane,.touch{pointer-events:auto}
 #loading{display:grid;place-items:center;background:radial-gradient(ellipse at 45% 50%,#101d2f,#020710);text-align:center;z-index:12}
 #loading img{width:74px;display:block;margin:0 auto 22px}
 #loading span,.english,.eyebrow,.brand small,.ship-id,.coords,.code{font-family:var(--tech);font-weight:600;text-transform:uppercase}
-#loading span{letter-spacing:.34em;font-size:28px;padding-left:.34em}
+#loading span{font-family:OrbitTitle,var(--sans);font-weight:900;letter-spacing:.24em;font-size:32px;padding-left:.24em}
 #loading p{color:var(--gray);font-size:13px;margin:12px 0 22px}
 #loading i{display:block;width:200px;height:2px;background:linear-gradient(90deg,transparent,#eca24d,transparent);background-size:50% 100%;background-repeat:no-repeat;animation:load 1.3s ease-in-out infinite}
 @keyframes load{0%{background-position:-100%}100%{background-position:200%}}
@@ -44,8 +44,8 @@ button,a,select,input,.menu,.modal,.pane,.touch{pointer-events:auto}
 .eyebrow{color:var(--gold);font-size:1.03em;display:flex;align-items:center;gap:.77em;letter-spacing:.20em}
 .mark{height:.98em;width:1.41em;transform:skew(-23deg);background:repeating-linear-gradient(90deg,currentColor 0 .29em,transparent .29em .49em)}
 .eyebrow em{background:currentColor;height:1px;opacity:.78;width:2.2em}
-h1{font-size:6.12em;font-weight:925;font-family:Last,var(--sans);line-height:1.25;letter-spacing:.043em;white-space:nowrap;margin:.035em 0 .02em -.027em;transform:skewX(-6deg);text-shadow:0 5px 32px #0a213463}
-.english{font-size:1.68em;letter-spacing:.574em;padding-left:.11em;line-height:1.1;color:#c3d7e8}
+h1{font-size:6.12em;font-weight:900;font-family:OrbitTitle,var(--sans);line-height:1.25;letter-spacing:.043em;white-space:nowrap;margin:.035em 0 .02em -.027em;transform:skewX(-6deg);text-shadow:0 5px 32px #0a213463}
+.english{font-size:1.68em;letter-spacing:.444em;padding-left:.11em;line-height:1.1;color:#c3d7e8}
 .story{margin-top:1.53em;font-size:1.16em;line-height:1.9;color:#d9e4ee;letter-spacing:.038em;font-weight:530}
 .launchOptions{margin-top:3.66em}
 .modes{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid #a7c0da44}
@@ -94,7 +94,7 @@ h1{font-size:6.12em;font-weight:925;font-family:Last,var(--sans);line-height:1.2
  .home{left:50%;top:auto;transform:translateX(-50%);bottom:10%;width:min(88%,55vh);font-size:min(3.04vw,1.73vh)}
  .eyebrow,.ship-id,.coords{display:none}
  h1{font-size:5.12em;margin-left:.005em}
- .english{font-size:1.32em;letter-spacing:.645em}
+ .english{font-size:1.32em;letter-spacing:.478em}
  .story{margin-top:.92em;font-size:1.09em;line-height:1.52}
  .launchOptions{margin-top:1.45em}
  .modeSummary{font-size:.98em}

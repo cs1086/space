@@ -10,14 +10,14 @@ export function menu(prefs){
   const mode=prefs.mode;
   return `<main class="menu">
     <header class="topbar">
-      <div class="brand"><img src="play/orbit.svg" alt=""><div><b>航窗計畫</b><small>PROJECT 07</small></div></div>
+      <div class="brand"><img src="play/orbit.svg" alt=""><div><b>星滅計畫</b><small>PROJECT 07</small></div></div>
       <nav><a class="voyageLink" href="voyage/index.html"><i></i> ${voyageLabel} ${ico('next')}</a>${iconButton('audio',prefs.audio?'audio':'silent',prefs.audio?'靜音':'開啟音效') + iconButton('settings','settings','設定') + iconButton('fullscreen','fullscreen','全螢幕','screenSwitch')}</nav>
     </header>
     <section class="home">
       <div class="titleBlock">
         <div class="eyebrow"><span class="mark"></span>EARTH EVACUATION <em></em> 2086</div>
-        <h1>最後航窗</h1>
-        <div class="english">LAST WINDOW</div>
+        <h1>貓哥星滅</h1>
+        <div class="english">MAOGE XINGMIE</div>
         <p class="story">地球正走向毀滅。<br>駕駛你的飛船，率先找到人類的新家園。</p>
       </div>
       <div class="launchOptions">
@@ -28,7 +28,7 @@ export function menu(prefs){
         <div class="crew"><span>${crewText(prefs)}</span><button data-act="crew">調整</button></div>
       </div>
     </section>
-    <div class="ship-id"><div class="callout"></div><strong>LW–01 <i></i> 逐光</strong><span>PATHFINDER CLASS</span></div>
+    <div class="ship-id"><div class="callout"></div><strong>MG–01 <i></i> 逐光</strong><span>PATHFINDER CLASS</span></div>
     <footer class="menuFoot"><div class="footLinks"><button data-act="help">${ico('guide')} 飛行手冊</button><button data-act="observe" data-value="model">${ico('radar')} 天體觀測</button><button data-act="credits">製作與資料來源</button></div>
       <div class="coords"><i></i> BOCA CHICA &nbsp; 25°59′N &nbsp; 97°09′W</div></footer>
   </main>`;

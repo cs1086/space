@@ -38,13 +38,16 @@ async function session(t,manual=true){
 test('HTTP only serves the game and redistributable assets',async t=>{
   const {base}=await session(t);
   const get=(path,method='HEAD')=>fetch('http://'+base+path,{method});
-  for(const path of ['/','/guide.html','/screens/rift.jpg','/play/game.css','/play/flight.js','/play/assets/moon.js','/play/vendor/noto/LastWindow.woff2']){
+  for(const path of ['/','/guide.html','/screens/rift.jpg','/play/game.css','/play/flight.js','/play/assets/moon.js','/play/vendor/noto/GameTitle.woff2']){
     assert.equal((await get(path)).status,200,path);
   }
   for(const path of ['/package.json','/screens/private.sqlite','/screens/photo.jpg.js','/design/index.html','/game/host/rooms.mjs','/play/host.cjs','/play/../package.json','/room']){
     assert.equal((await get(path)).status,404,path);
   }
-  assert.match(await (await get('/','GET')).text(),/最後航窗/);
+  for(const path of ['/','/guide.html','/play/credits.html','/voyage/','/voyage/study.html']){
+    const html=await (await get(path,'GET')).text();
+    assert.match(html,/<title>[^<]*貓哥星滅[^<]*<\/title>/,path);
+  }
 });
 test('8 distinct clients, 9th seat rejected, input authority, leave, resume, finish and rematch',async t=>{
   const {rooms,open}=await session(t);

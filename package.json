@@ -1,9 +1,9 @@
 {
-  "name": "last-window",
+  "name": "maoge-xingmie",
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "最後航窗　地球撤離與星際競速",
+  "description": "貓哥星滅　地球撤離與星際競速",
   "engines": {
     "node": ">=22.13.0 <23 || >=23.4.0"
   },

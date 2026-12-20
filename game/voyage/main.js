@@ -45,7 +45,7 @@ class World{
     this.training=exerciseId(new URL(location.href).searchParams.get('training'));
     this.badge=this.training||webEdition?null:localRead(badgeKey);
     if(this.training){
-      document.title='演習 · '+exercises[this.training].title;
+      document.title=exercises[this.training].title+' · 貓哥星滅演習';
       el('start').querySelector('h1').textContent='單人演習';
       el('start').querySelector('.intro').textContent=exercises[this.training].goal;
       el('study').textContent='退出演習';el('study').href='voyage/';

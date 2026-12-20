@@ -1,4 +1,4 @@
-# 最後航窗　Last Window
+# 貓哥星滅
 
 **[直接開始遊戲](https://cs1086.github.io/space/)**　·　[個人遠征](https://cs1086.github.io/space/voyage/)　·　[挑戰密約](https://cs1086.github.io/space/voyage/?training=raid)　·　[圖解玩法](https://cs1086.github.io/space/guide.html)　·　[下載多人主機](https://github.com/cs1086/space/archive/refs/heads/main.zip)
 

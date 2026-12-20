@@ -1,5 +1,6 @@
 // One shared *local* save slot per browser. A tab that cannot acquire the
 // lock may still run any number of independent in-memory exercises.
+// Keep the original key so pilots can resume saves created before the rename.
 const key='last-window/space/single/v1';
 export function failure(explain){
   return Object.assign(new Error(explain),{explain});

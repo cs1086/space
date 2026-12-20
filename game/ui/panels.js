@@ -38,7 +38,7 @@ export function fitting(p,controls,mode){
     <div class="signOff"><button data-act="back" class="secondary">返回地面</button>
       <button data-act="launch" class="primary" ${parts.length!==2?'disabled':''}>${parts.length!==2?'還需 '+(2-parts.length)+' 個模組':'點火升空'} ${ico('arrow')}</button></div>
   </section>
-  <div class="shipCaption"><span class="code">LW–${num(p.id+1)}　/　${found<0?'CUSTOM':('CONFIG 0'+(found+1))}</span><b>${esc(p.name)} 的飛船</b><small>拖曳可旋轉視角</small></div>`;
+  <div class="shipCaption"><span class="code">MG–${num(p.id+1)}　/　${found<0?'CUSTOM':('CONFIG 0'+(found+1))}</span><b>${esc(p.name)} 的飛船</b><small>拖曳可旋轉視角</small></div>`;
 }
 export function stationKey(p){
   return [p.phase,p.node,p.job?.id,p.done.join(','),p.routeMode,p.scans,p.signal,Math.floor(p.power),Math.floor(p.hull),Math.floor(p.fuel),p.life<=420,p.life<57].join('#');
