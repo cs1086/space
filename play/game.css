@@ -344,7 +344,9 @@ button[aria-pressed=true]>i::after{left:1.09em}
 #netError:not(:empty){margin-top:.72em}
 .quiet *{animation:none!important;transition:none!important}
 .noScreen .screenSwitch{display:none!important}
-.loadError{width:min(92vw,540px);overflow-wrap:anywhere}
+.loadError{width:min(92vw,540px);max-height:100%;overflow:auto;overflow-wrap:anywhere;padding:16px 0;touch-action:pan-y}
+.fallbackActions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.fallbackActions a{display:inline-flex;align-items:center}
 .atlas{width:min(92vw,1510px);height:min(90vh,890px);padding:1.64em 2em}
 .mapHead{margin-bottom:0;padding-bottom:1em}.navTabs{margin:0;min-width:37%}
 .navTabs button{padding:0 1.24em}
