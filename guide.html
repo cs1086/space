@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070e18">
+<title>船長指南 · 最後航窗</title>
+<link rel="icon" href="play/orbit.svg">
+<style>
+@font-face{font-family:Digits;src:url(play/vendor/barlow/BarlowCondensed-SemiBold.ttf)}
+:root{color-scheme:dark;font:16px/1.86 "PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;--orange:#ffb35e;--line:#9fbed939;--paper:#c3d3e2;background:#070e18;color:#f3f7fc}
+*{box-sizing:border-box}html,body,h1,h2,h3,p,figure{margin:0}p{color:var(--paper);max-width:38em}
+body{background:radial-gradient(ellipse 75% 570px at 84% 37%,#0e2037,transparent)}
+a{color:inherit;text-decoration:none}a:focus-visible,summary:focus-visible{outline:2px solid #90e6ff;outline-offset:6px}a:hover,summary:hover{color:#ffcd92}
+header,main,footer,.wrap{width:min(88%,1280px);margin:auto}
+header,.brand,nav,.actions,footer,.label{display:flex;align-items:center}
+header,footer,.label{justify-content:space-between}header{position:absolute;inset:0 0 auto;z-index:1;height:86px;border-bottom:1px solid var(--line)}
+.brand{gap:.76em;font-size:1.02rem;font-weight:800;letter-spacing:.12em;line-height:1.1}
+.brand img{width:39px}.brand span{display:grid;gap:.45em}.brand b{font:normal .76rem/1 Digits;letter-spacing:.24em;color:#ffc47e}
+nav{gap:2.1em;font-size:.93rem}.accent,.label small,summary,.textLink{color:var(--orange)}.textLink{display:inline-block;margin-top:1.4em;font-weight:650}
+.hero{min-height:clamp(680px,52vw,955px);display:flex;align-items:center;padding:142px 0 96px;
+background:linear-gradient(#0409168c,transparent 142px),linear-gradient(0deg,#070e18,transparent 22%),linear-gradient(90deg,#040b15 0%,#060e19da 19%,#060d1880 37%,transparent 61%),url(screens/rift.jpg) 50% 50% / cover}
+.eyebrow,.num,.label b,footer small{font:normal 1rem/1.2 Digits;letter-spacing:.17em;color:var(--orange)}
+.eyebrow:before{content:"";display:inline-block;width:2.35em;border-top:1px solid;vertical-align:.29em;margin-right:.9em}
+h1,h2,h3{letter-spacing:.02em;text-wrap:balance}
+h1{font-size:clamp(2.65rem,4.8vw,5.1rem);line-height:1.27;margin:.38em 0 .42em}
+.hero p{max-width:min(26em,44%);font-size:1.1rem;color:#e0ebf4;text-shadow:0 2px 15px #030812}
+.actions{gap:1.6em;margin-top:2em;flex-wrap:wrap}.button{display:inline-block;background:linear-gradient(112deg,#ffcb81,#ffa344);padding:.7em 1.38em;font-weight:750;color:#241606;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%)}
+.button:hover{color:#2c1800;filter:brightness(1.12)}.hint{display:block;color:#adc3d8;font-size:.85rem;margin-top:1.22em}#offline{padding:.75em 1em;margin-top:1.6em;max-width:40em;background:#0b1b2c;border-left:2px solid var(--orange);font-size:.9rem}#offline a{color:#ffcc93}
+main>section{border-top:1px solid var(--line);padding:clamp(42px,5vw,88px) 0;scroll-margin:8px}
+h2{margin:.44em 0 .58em;font-size:clamp(1.82rem,3.1vw,3rem);line-height:1.33}h3{font-size:1.25rem;line-height:1.4;margin:0 0 .64em}
+.split{display:grid;align-items:center;grid-template-columns: minmax(0,1.25fr) minmax(0,1fr);gap:clamp(32px,6vw,90px)}
+.split.rev{grid-template-columns: minmax(0,1fr) minmax(0,1.25fr)}.split.rev article{order:-1}
+figure img{display:block;width:100%;height:auto}figure a{display:block;position:relative}
+figure a:after{position:absolute;right:0;bottom:0;font-size:.95rem;padding:.18em .72em;background:#081422d9;color:#fff;content:"↗"}
+figcaption{font-size:.84rem;color:#98b0c6;margin-top:.7em}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.2em;margin-top:2.6em}
+.grid figure{margin-bottom:1.25em}.grid p{font-size:.97rem}.grid h3 .num{font-size:1.32rem;letter-spacing:.04em;margin-right:.65em}.pair{display:grid;grid-template-columns:1fr 1fr;gap:2.4em;margin-top:2.35em}
+article p+p{margin-top:1em}strong{color:#fff}.label{margin:1.25em 0;color:#fff}.odds{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:1px;font-size:.94rem;margin-top:1.45em}
+.odds span,.odds b{background:#13243a;padding:.62em .96em}.odds span{text-align:center}.odds .bad{color:#ffa794;background:#311e24}.odds .good{color:#8aefcb;background:#122e30}
+details{margin-top:1em}summary{cursor:pointer;font-weight:650}details p{margin-top:.8em}
+footer{flex-wrap:wrap;gap:1em;padding:2.3em 0 3.2em;border-top:1px solid var(--line)}footer nav{gap:1.3em}
+@media(max-width:930px){.hero{background-position:62% center}.hero p{max-width:48%}.grid{gap:1.38em}.split,.split.rev{gap:2rem;grid-template-columns:1fr 1fr}.pair{gap:1.35em}.odds span,.odds b{padding:.5em}.grid h3{font-size:1.12rem}nav{gap:1.25em}}
+@media(max-width:740px){
+header,main,footer,.wrap{width:89%}header{height:66px}.brand img{width:29px}.brand{font-size:.94rem}.brand b{font-size:.68rem}header nav a:nth-child(2){display:none}
+.hero{--art:clamp(415px,89vw,615px);background:linear-gradient(180deg,#050b16 0%,transparent 22%,transparent 68%,#070e18 97%) top / 100% var(--art) no-repeat,url(screens/rift.jpg) 74% top / auto var(--art) no-repeat;
+padding:clamp(326px,72vw,490px) 0 46px;min-height:0}
+h1{font-size:clamp(1.94rem,8.7vw,3.2rem)}.hero p{font-size:1rem;max-width:32em}.actions{gap:.9em 1.15em;margin-top:1.4em}.button{padding:.72em .92em}
+.grid,.split,.split.rev,.pair{grid-template-columns:1fr}.split article{order:-1}.split,.split.rev,.pair{gap:1.5em}.grid{gap:2.3em;margin-top:1.9em}.textLink{margin-top:.8em}nav{font-size:.85rem}footer nav{flex-wrap:wrap}.odds{font-size:.89rem}
+}
+@media(max-width:390px){header nav{gap:.85em}.brand{gap:.4em}header nav a:first-child{display:none}.actions{font-size:.92rem}}
+</style>
+</head>
+<body>
+<header>
+<a href="voyage/" class="brand"><img src="play/orbit.svg" alt=""><span>最後航窗<b>LAST WINDOW</b></span></a>
+<nav><a href="#start">首次出航</a><a href="#survive">逃生艙</a><a class="accent" href="voyage/">進入遠征　↗</a></nav>
+</header>
+<div class="hero">
+<div class="wrap">
+<div class="eyebrow">CAPTAIN’S LOG　 /　船長指南</div>
+<h1>你救過他的命。<br>他偷了你的貨。</h1>
+<p>白鯨剛匯來 36 份物資，想跟你和解。<br>這筆錢，恰好夠你懸賞他。</p>
+<div class="actions"><a class="button" href="voyage/?training=mercy">打開白鯨的來信　→</a><a href="#start">第一次玩　↓</a></div>
+<small class="hint">單人演習，無須取名。重新整理就能試另一個選擇。</small>
+
+</div>
+</div>
+<main>
+<section id="start">
+<div class="eyebrow">01　 /　EARTH TO ORBIT</div>
+<h2>離開地球，先找一塊立足之地。</h2>
+<p>網頁版的個人遠征會自動存進這個瀏覽器。清除網站資料或結束無痕視窗，進度會消失。下方多人情境都能先和電腦演習。想與朋友開拓同一個宇宙，請看<a class="accent" href="#multiplayer">多人連線說明</a>。</p>
+<div class="grid">
+<article>
+<figure><a href="screens/pad.jpg"><img src="screens/pad.jpg" alt="發射場與地面飛船"></a></figure>
+<h3><span class="num">01</span>兩條路都能登月</h3>
+<p>在星圖點「月球南極」直接飛過去。想親手撤離，從地球發射港選「親自駕船登月」。按 Q 上車、F 導航、E 登船，選兩個模組後發射。</p>
+<a class="textLink" href="voyage/">開始個人遠征　→</a>
+</article>
+<article>
+<figure><a href="screens/moon.jpg"><img src="screens/moon.jpg" alt="月球南極著陸與水冰精煉"></a></figure>
+<h3><span class="num">02</span>第一座星港</h3>
+<p>在月面精煉水冰，先留 12 份貨佔領月球，收取每小時產出。若已有領主，可換到地球掃描交付 8 份，或前往下一星系找新港口。</p>
+<a class="textLink" href="screens/map.jpg">查看星圖範例　↗</a>
+</article>
+<article>
+<figure><a href="screens/passage.jpg"><img src="screens/passage.jpg" alt="九宮格航道中的隕石與補給環"></a></figure>
+<h3><span class="num">03</span>攜帶補給出發</h3>
+<p>離港前把貨物存進倉庫。躍遷時用九宮格切換航道，中央能安全通過。缺油找冰衛星，缺糧去生態站。燃料見底時點安全港請求拖船。</p>
+<a class="textLink" href="voyage/study.html">試算晚半年出發　↗</a>
+</article>
+</div>
+</section>
+<section class="split rev" id="pact">
+<figure><a href="screens/bounty.jpg"><img src="screens/bounty.jpg" loading="lazy" alt="被懸賞的船長與他所在的位置"></a><figcaption>船長資料保留過去的救援和背叛。懸賞由受害者出資，下一位擊毀目標的人拿走賞金。</figcaption></figure>
+<article><div class="eyebrow">02　 /　SALVAGE</div><h2>這一艙貨值多少交情？</h2>
+<p>在礦帶或失聯船旁找到另一位船長。你們各出 8 電，共同打撈。承諾可以公開，最後一刻的決定只給自己看。</p>
+<div class="odds" role="group" aria-label="以下為你的收益"><b>你拿到</b><span>對方平分</span><span>對方獨吞</span><b>你平分</b><span class="good">36 貨</span><span>0 貨</span><b>你獨吞</b><span class="good">60 貨</span><span class="bad">−72 船殼</span></div>
+<small class="hint">實收受貨艙容量限制。兩人都獨吞，兩艘船都受損。</small>
+<a class="textLink" href="voyage/?training=pact">進入失聯船演習　→</a>　
+<a class="textLink" href="screens/mercy.jpg">看賠償紀錄　↗</a>
+</article>
+</section>
+<section id="survive">
+<div class="eyebrow">03　 /　ONE SEAT</div>
+<h2>八艘船，一個逃生艙。</h2>
+<p>接盾和炮擊缺一不可。你能看到隊友承諾出多少電，直到回合結束才知道誰藏了一手。留下的電能保你活過決鬥，也可能讓全隊撐不過這一輪。</p>
+<div class="pair">
+<article><figure><a href="screens/whale.jpg"><img src="screens/whale.jpg" loading="lazy" alt="八艘飛船各司其職，準備擊破深淵巨鯨的護盾"></a></figure>
+<div class="label"><h3 style="margin:0">破盾前，先算清楚</h3><b>01 / 02</b></div>
+<p>深淵巨鯨會反射多餘的能源。看看其餘七名船長的承諾，算一下這回合到底缺幾格。沒有人能保證他們說的都是真話。</p>
+<a class="textLink" href="voyage/?training=whale">挑戰八艘船的巨鯨戰　→</a></article>
+<article><figure><a href="screens/escape.jpg"><img src="screens/escape.jpg" loading="lazy" alt="逃生艙開啟，私下收到船長的密約"></a></figure>
+<div class="label"><h3 style="margin:0">破盾後，選你的敵人</h3><b>02 / 02</b></div>
+<p>剩三人以上時，可秘密邀一名隊友夾擊第三人。對方可以揭穿你，也可以簽約後調轉炮口。贏家帶走核心。若全滅，誰也拿不到。</p>
+<a class="textLink" href="voyage/?training=raid">試一場三人密約　→</a>　
+<a class="textLink" href="screens/report.jpg">讀一份戰報　↗</a></article>
+</div>
+</section>
+<section>
+<div class="eyebrow">04　 /　PUBLIC SIGNALS</div>
+<h2>危險的地方，從來不缺好東西。</h2>
+<p>點宇宙廣播能定位事件。出發前，先查當地近 30 分鐘的交火和擊毀次數，再點開附近船長的資料。停火承諾會留下紀錄，卻擋不住對方開炮。</p>
+<div class="grid">
+<article><h3>領主把月球交給你</h3><p>替他守港拿八小時產量，或自己付費接管。明天他再上線，就會知道你做了什麼。</p><a class="textLink" href="voyage/?training=watch">接下守港委託　→</a></article>
+<article><h3>全服唯一的方舟黑盒</h3><p>單獨運回能拿 180。找人護航，運送者拿 120，護航者拿 90。第 20 秒的脈衝快到了，護盾只撐八秒。</p><a class="textLink" href="voyage/?training=convoy">回收黑盒　→</a></article>
+<article><h3>有人承諾停火</h3><p>對方正在裝填。你可以撤離、舉盾，或搶先開炮。敵船的貨要自己飛去打撈，其他人也看得到殘骸座標。</p><a class="textLink" href="voyage/?training=ambush">闖進伏擊圈　→</a></article>
+</div>
+</section>
+<section class="split">
+<figure><a href="screens/earth.jpg"><img loading="lazy" src="screens/earth.jpg" alt="飛船飛離地球大氣層"></a><figcaption>遊戲實機畫面。<a href="index.html?reference=384" class="accent">前往觀測甲板　↗</a></figcaption></figure>
+<article><div class="eyebrow">05　 /　S384</div>
+<h2>明天，誰會先到？</h2>
+<p>每 24 小時恢復一格躍遷，最多三格。晚加入的人可走公共航道，或花倉庫物資在已佔領星球間轉移。距離越遠，花費越多。若押注黑洞，有 37% 機會額外前進最多三段。</p>
+<p>第一個在 S384 雲岬殖民地完成降落的人，會結束整場遠征。最後別把油燒光，著陸還要 12 油、8 電。</p>
+<a class="textLink" href="voyage/?training=finish">演練最後一次降落　→</a>
+<details><summary>死亡後會失去什麼？</summary><p>領地和倉庫保留。改裝會損毀，六成船貨落成殘骸，兩成隨救生艙帶回。八秒後可以在生存點重建，也可以到人類已佔領的星球。跨星系重生會失去剩餘船貨，躍遷需校準 15 分鐘。</p></details>
+<details><summary>還有別的首領嗎？</summary><p>從<a class="accent" href="voyage/?training=ice">裂潮王</a>練習每輪換崗，再和三名電腦船長一起挑戰<a class="accent" href="voyage/?training=brood">永夜母巢</a>。所有演習都是獨立場景，離開或斷線後重設。</p></details>
+<details><summary>我想先玩一場短局</summary><p>進入<a class="accent" href="index.html">3D 飛行</a>，選單人地月試飛、快速競速或標準遠征。獨立短局進度與個人遠征分開。想把登月獎勵帶回來，請從個人遠征的地球發射港出發。</p></details>
+</article>
+</section>
+<section id="multiplayer" class="split rev">
+    <figure><a href="screens/convoy.jpg"><img loading="lazy" src="screens/convoy.jpg" alt="兩位船長在同一片宇宙護送方舟黑盒"></a><figcaption>多人主機的護航畫面。網頁版可先進行<a class="accent" href="voyage/?training=convoy">黑盒演習</a>。</figcaption></figure>
+    <article><div class="eyebrow">06　 /　MULTIPLAYER</div>
+      <h2>和好友共用一片宇宙。</h2>
+      <p>目前這個網站提供單機飛行、個人遠征與十場電腦演習。即時交火、公開懸賞與共享排行榜由多人主機負責。主機存檔和網頁版互相獨立。</p>
+      <p>同個信任區網內，由一台裝有 Node.js 24 以上的電腦解壓遊戲包，執行「啟動連線.command」或「Start-LAN.cmd」。其他人開啟主機視窗顯示的區網網址即可加入。請保留主機視窗。</p>
+      <div class="actions"><a class="button" href="https://github.com/cs1086/space/archive/refs/heads/main.zip">下載多人主機　↓</a><a href="https://github.com/cs1086/space#readme">操作說明　↗</a></div>
+    </article></section></main>
+<footer><small>LAST WINDOW　/　船長指南</small><nav><a href="play/credits.html">資料來源</a><a href="index.html">3D 飛行</a><a href="voyage/" class="accent">開始遠征　→</a></nav></footer>
+
+</body>
+</html>

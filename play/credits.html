@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#081322">
+<link rel="icon" href="orbit.svg">
+<title>資料來源與授權 · 最後航窗</title>
+<style>
+@font-face{font-family:Barlow;src:url(vendor/barlow/BarlowCondensed-SemiBold.ttf)}
+:root{color-scheme:dark;font:16px/1.82 "PingFang TC","Microsoft JhengHei",system-ui,sans-serif;color:#c3d7e8;background:#060e1a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0,#17334d,transparent 680px)}
+main{max-width:900px;margin:auto;padding:38px clamp(22px,5vw,62px) 60px}header,footer{display:flex;align-items:center;gap:15px;justify-content:space-between}
+header span{display:flex;align-items:center;gap:14px}header img{width:35px}
+header span,small{font:600 1.11rem/1.2 Barlow,sans-serif;letter-spacing:.15em;color:#ffc075}
+h1,h2{line-height:1.36;color:#f4f8fd}h1{margin:1.6em 0 .4em;font-size:clamp(1.95rem,4vw,3.1rem);letter-spacing:.04em}
+h2{display:flex;align-items:baseline;gap:.64em;font-size:1.43rem}p{margin:.85em 0}section,footer{border-top:1px solid #a3c9ea35;margin-top:2.1em;padding-top:.75em}
+a{color:#94e3f7;text-decoration-line:underline;text-decoration-color:#7cbad985;text-underline-offset:.22em;overflow-wrap:anywhere}a:hover{color:#ffe3bc}
+li{margin:.54em 0}ul{padding-left:1.25em}strong{color:#f2f7fb}footer{padding-top:1.8em}
+</style>
+</head>
+<body>
+<main>
+<header><span><img src="orbit.svg" alt=""> LAST WINDOW</span><a href="../index.html">遊戲首頁</a></header>
+<h1>資料來源與授權</h1>
+<p>《最後航窗》將公開的天文和地理資料用於原創競速遊戲。飛船、場站配置、2086 年的災難、移居地與跨星系航法均為虛構。遊戲和資料提供者、SpaceX 沒有隸屬或背書關係。</p>
+<section>
+<h2><small>01</small> 地球、月球與銀河</h2>
+<ul>
+<li>NASA Earth Observatory 的 <a href="https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography-bathymetry/">Blue Marble Next Generation</a> 七月合成圖，含地形和海底地貌，5,400 × 2,700。夜側使用 <a href="https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/">Black Marble 2016</a> 全球燈光，3,600 × 1,800。程式依日照方向混合晝夜顏色、海面反光與大氣散射。</li>
+<li><strong>獨立雲層</strong> 由 <a href="https://www.solarsystemscope.com/textures/">Solar System Scope / INOVE</a> 提供 2K 與 8K Earth Clouds，採用 <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International</a>。遊戲中對雲層的取樣尺度、明暗、遮罩、轉動速度、陰影及合成做了調整。此授權適用於該雲圖。</li>
+<li>NASA/Goddard Space Flight Center Scientific Visualization Studio，Dan Gallagher 製作的 <a href="https://science.nasa.gov/svs/moon-3d-models-for-web-ar-and-animation/">LRO 月球模型</a>。軌道外觀取自 <a href="https://assets.science.nasa.gov/content/dam/science/cds/svs/a010000/a014900/a014959/Moon_NASA_LRO_8k_Topo_Small.glb">8K 地形版 GLB</a> 的 8,192 × 4,096 影像。月面著陸區的坑丘、碎石和設備由程式建模。</li>
+<li>銀河背景採用 NASA/Goddard Space Flight Center Scientific Visualization Studio 的 <a href="https://svs.gsfc.nasa.gov/4851/">Deep Star Maps 2020</a> 銀河預覽圖並疊加程序星點。星點用於氣氛和速度感。</li>
+</ul>
+</section>
+<section>
+<h2><small>02</small> 德州博卡奇卡發射場</h2>
+<p>以 7.68 × 6.14 公里的沿岸測量資料為基底。兩種地圖使用同一 NAD83 / UTM 14N 範圍。玩家可進入的場站區重建了高架道路、防洪平台、塔架、儲槽、倉庫與地面車。站點標高與漲潮速度經過遊戲調整，水位顯示僅用於遊戲。</p>
+<ul>
+<li>高程取自 USGS The National Map 的 <a href="https://data.usgs.gov/datacatalog/data/USGS%3A77ae0551-c61e-4979-aedd-d797abdcde0e">3DEP 一公尺高程產品</a>，<a href="https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/TX_LowerRioGrande_D22/TIFF/USGS_1M_14_x68y288_TX_LowerRioGrande_D22.tif">TX_LowerRioGrande_D22 x68y288</a>，取有效格平均成 960 × 768、每格 8 公尺。</li>
+<li>航照取自 Texas Geographic Information Office 與 USDA-FSA Aerial Photography Field Office 的 <a href="https://imagery.geographic.texas.gov/server/rest/services/NAIP/NAIP22_NCCIR_60cm/ImageServer">National Agriculture Imagery Program，德州 2022</a>，RGB 重採樣至 1,920 × 1,536、每像素 4 公尺。另見 <a href="https://www.fisheries.noaa.gov/inport/item/71608">NOAA 資料紀錄</a>。</li>
+<li><a href="https://polyhaven.com/license">Poly Haven · CC0</a> 的 <a href="https://polyhaven.com/a/asphalt_02">Asphalt 02</a>、<a href="https://polyhaven.com/a/gravelly_sand">Gravelly Sand</a>、<a href="https://polyhaven.com/a/concrete_floor_02">Concrete Floor 02</a> 和 <a href="https://polyhaven.com/a/metal_plate">Metal Plate</a> 組成道路、月面、沙地及設備表面的材質。</li>
+</ul>
+</section>
+<section>
+<h2><small>03</small> 天體觀測</h2>
+<p>NASA Visualization Technology Applications and Development（VTAD）提供
+<a href="https://science.nasa.gov/resource/mercury-3d-model/">水星</a>、
+<a href="https://science.nasa.gov/resource/venus-3d-model/">金星</a>、
+<a href="https://science.nasa.gov/resource/jupiter-3d-model/">木星</a>、
+<a href="https://science.nasa.gov/resource/saturn-3d-model/">土星</a>、
+<a href="https://science.nasa.gov/resource/titan-3d-model/">泰坦</a>、
+<a href="https://science.nasa.gov/resource/uranus-3d-model/">天王星</a>、
+<a href="https://science.nasa.gov/resource/neptune-3d-model/">海王星</a>和
+<a href="https://science.nasa.gov/resource/proxima-b-3d-model/">比鄰星 b</a>。
+<a href="https://science.nasa.gov/resource/planet-mars-3d-model/">火星模型</a>由 NASA/JPL-Caltech 提供。比鄰星 b 為藝術概念，實際地表和宜居條件仍待確認。</p>
+<p>程式讀取模型的網格與材質，重新配置光照、旋轉方向及畫面比例，並依繪圖能力調整解析度。顯示直徑採用 NASA <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/">Planetary Fact Sheet</a>、<a href="https://science.nasa.gov/solar-system/planets/planet-sizes-and-locations-in-our-solar-system/">行星大小與位置</a>和<a href="https://science.nasa.gov/saturn/moons/titan/facts/">泰坦資料</a>的約值。</p>
+<p>素材使用條件請參考 <a href="https://www.nasa.gov/nasa-brand-center/images-and-media/">NASA 影像及媒體準則</a>與 <a href="https://www.jpl.nasa.gov/jpl-image-use-policy/">JPL 影像政策</a>。</p>
+</section>
+<section>
+<h2><small>04</small> 星表與黑洞</h2>
+<p>本作採用了 <a href="https://exoplanetarchive.ipac.caltech.edu/docs/acknowledge.html">NASA Exoplanet Archive</a>。資料庫由加州理工學院依美國國家航空暨太空總署的系外行星探索計畫合約營運。參見 <a href="https://doi.org/10.3847/PSJ/ade3c2">Christiansen 等人，2025</a>。近鄰星表取自 <a href="https://exoplanetarchive.ipac.caltech.edu/docs/API_PS_columns.html">pscomppars</a> 的 65 秒差距內樣本，共 816 組母星與 1,249 顆系外行星。顯示的宜居線索與終點判定只屬於競速劇情。</p>
+<p>遠望星系使用 <a href="https://arxiv.org/abs/1108.0669">Huchra 等人，2012，2MASS Redshift Survey</a>，資料來自 NASA HEASARC <a href="https://heasarc.gsfc.nasa.gov/W3Browse/catalog/twomassrsc.html">TWOMASSRSC</a>。42,729 筆星系的徑向速度介於 0 至 21,000 km/s 之間，取正值並以 70 km/s/Mpc 近似換算徑向位置，最遠約 300 Mpc。星表有遮蔽和選樣誤差，近距離天體的本動也會使推算偏離實際距離。</p>
+<p>宇宙尺度頁使用 <a href="https://arxiv.org/abs/2308.01505">Eric W. Flesch 2023，The Million Quasars (Milliquas) Catalogue v8</a>，資料來自 NASA HEASARC 的 <a href="https://heasarc.gsfc.nasa.gov/W3Browse/all/milliquas.html">Milliquas v8</a>。從 <a href="https://heasarc.gsfc.nasa.gov/FTP/heasarc/dbase/tdat_files/heasarc_milliquas.tdat.gz">原始檔</a>選取類別以 Q 開頭且紅移為正的 860,100 筆紀錄，依原序每 21 筆取一筆，另保留所有 z ≥ 6.2 紀錄，共 41,106 筆。各紅移區間的密度受選樣方式與觀測範圍影響。</p>
+<p>依 <a href="https://arxiv.org/abs/1807.06209">Planck 2018 宇宙學參數</a>取 H₀ = 67.4 km/s/Mpc、Ωₘ = 0.315，採平坦 ΛCDM，將 Ωᵣ 近似為 0.000092。依 <a href="https://arxiv.org/abs/astro-ph/9905116">Hogg 距離度量</a>積分估計今日共動距離與回望時間。外圈是此模型的粒子視界約 461 億光年，虛線取 z = 1090 近似<a href="https://www.esa.int/sv/articles/about-us/directorates/science/planck/planck-and-the-cosmic-microwave-background">宇宙微波背景最後散射面</a>。兩者皆為估算的尺度，圖內沒有補造星表缺漏的天體。</p>
+<p>常駐遠征在 S001 至 S383 以 383 個不同天體作觀測參考。站點、可佔領行星、飛行時間、導航座標、黑盒和雲岬殖民地為遊戲設定。太陽系外的氣態巨星、冰原和生態站以程序生成，沒有推定真實星球表面或生命跡象。</p>
+<p>黑洞外觀參考 <a href="https://science.nasa.gov/universe/black-holes/anatomy/">NASA 黑洞結構說明</a>和 <a href="https://arxiv.org/abs/2010.08735">Éric Bruneton 的即時黑洞渲染研究</a>。遊戲對非旋轉黑洞做簡化光線積分，盤面光色由程式繪製。可通行的裂隙位於事件視界之外，屬於科幻設定。</p>
+</section>
+<section>
+<h2><small>05</small> 程式、字體與聲音</h2>
+<ul>
+<li>Three.js 圖形引擎與附加元件 · <a href="vendor/three-LICENSE.txt">MIT 授權全文</a>。ws 連線服務 · <a href="vendor/ws-LICENSE.txt">MIT 授權全文</a>。</li>
+<li><a href="https://github.com/google/fonts/tree/main/ofl/barlowcondensed">Barlow Condensed SemiBold</a>，The Barlow Project Authors · <a href="vendor/barlow/OFL.txt">SIL OFL 1.1</a>。</li>
+<li><a href="https://github.com/google/fonts/tree/main/ofl/notosanstc">Noto Sans TC</a>，Adobe。遊戲標題僅保留所需字形，另製為 WOFF2 子集 · <a href="vendor/noto/OFL.txt">SIL OFL 1.1</a>。</li>
+<li>原創飛船、建物、異形與降落地形均由程式建立。音樂及引擎、警報、撞擊、補給等音效透過 Web Audio 即時合成。</li>
+</ul>
+</section>
+<section><h2>網頁版存檔</h2><p>個人遠征透過 <a href="https://github.com/sql-js/sql.js">sql.js</a> 在瀏覽器執行 SQLite。<a href="vendor/sql-LICENSE.txt">MIT 授權</a> · <a href="vendor/sql-AUTHORS.txt">作者</a></p></section><footer><span>最後航窗 · 2086</span><a href="../index.html">遊戲首頁</a></footer>
+</main>
+</body>
+</html>

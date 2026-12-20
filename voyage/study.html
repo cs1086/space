@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>遠征試算 · 最後航窗</title>
+  <link rel="icon" href="../play/orbit.svg">
+  <link rel="stylesheet" href="study.css">
+  <script defer src="model.js"></script>
+  <script defer src="study.js"></script>
+</head>
+<body>
+<header><a href="index.html"><img src="../play/orbit.svg" alt="">最後航窗</a><nav><a href="../index.html">3D 試飛</a><a href="index.html">個人遠征　↗</a></nav></header>
+<main>
+ <div class="kicker">01　 /　LONG VOYAGE</div>
+ <h1>晚半年出發，還能追上嗎？</h1>
+ <p class="intro">調整玩家頻率、星港轉移預算與復活點，觀察新船長和先遣船隊之間的距離。數字來自本機模擬，調整不會更動遊戲存檔。</p>
+ <section class="layout">
+ <form id="controls">
+   <h2>遠征條件<button type="reset">還原</button></h2>
+   <label for="goal">終點航段<select id="goal"><option value="192">192 段</option><option value="384" selected>384 段</option><option value="768">768 段</option></select></label>
+   <label for="ships">開服船長<select id="ships"><option>50</option><option selected>500</option><option>2000</option></select></label>
+   <label class="line" for="late">晚幾天加入 <output id="when"></output><input type="range" id="late" min="0" max="365" value="180"></label>
+   <label class="line" for="days">每週上線 <output id="week"></output><input type="range" id="days" min="1" max="7" value="5"></label>
+   <label for="income">轉移預算<select id="income"><option value="0">自行飛行</option><option value="24" selected>每次存 24 份</option><option value="60">每次存 60 份</option></select></label>
+   <label for="spacing">重建地點<select id="spacing"><option value="1">當地星球</option><option value="4">每 4 段設站</option><option value="7">每 7 段設站</option><option value="0">從地球出發</option></select></label>
+   <label for="loss">單次遇難率<select id="loss"><option value=".01">1%</option><option value=".025" selected>2.5%</option><option value=".1">10%</option></select></label>
+   <label for="boost">舊航線倍率<select id="boost"><option value="1">1 倍</option><option value="2">2 倍</option><option value="3" selected>3 倍</option></select></label>
+   <label>前線保留段數<select id="gap"><option>0</option><option selected>12</option><option>24</option></select></label>
+   <label>啟用全服探測波<input id="calendar" type="checkbox" checked></label>
+   <label>嘗試黑洞裂隙<input id="rift" type="checkbox" checked></label>
+ </form>
+ <div class="right">
+  <div class="numbers" id="numbers" aria-live="polite"></div>
+  <figure>
+    <figcaption>三艘船的航程<span>單次模擬 · 航段</span></figcaption>
+    <div id="lineChart"></div>
+    <div class="legend"><span>開拓前線</span><span>新船長</span><span>開服休閒船</span></div>
+  </figure>
+  <div class="interpret" id="interpret"></div>
+  <details><summary>試算怎麼算，和實際遊戲有什麼差異？</summary>
+   <p>開服群體約 5% 每天上線，其餘分別約 20%、45%、30% 平均每週上線六、四、兩天。每天獨立抽樣，至少安排一位每天出航的船長。新船長另加一人，加入首日固定出航。停飛者可存三格躍遷。圖表為單一種子，統計列採用 40 次獨立試算。</p>
+   <p>每次躍遷通常前進一段。離前線較遠可沿公開航線加速。每十四天第一次出航嘗試裂隙，37% 追加三段，否則浪費一格。探測範圍從四段起步，每日推進 1.08 段。假設新船長每個上線日固定存入選定份數，能付費後轉移一次，目的地在前線後方一段的中繼港，至少超前十二段。抵達昨天前線後方保留區邊界一段內算追近。</p>
+   <p>模型用每次躍遷的遇難率概括實際戰鬥。當天抵達終點作為首航完成，未模擬最後的進場、同日先後及戰術。星港實際由玩家佔領，收入、封鎖和死亡重建選擇會影響結果。轉移預算只是儲蓄假設，正式規則依星球與資源存量結算。</p>
+  </details>
+ </div>
+ </section>
+ <section class="economy">
+  <div class="kicker">02　 /　RISK AND REWARD</div>
+  <h2>礦脈值不值得冒險？</h2>
+  <p>讓 40 艘船同時追逐一個熱點。每艘海盜船選一位礦工，多人攻擊同一人時，戰利品只能分一次。</p>
+  <div class="economyBar"><label class="line">海盜船數 <output id="raids"></output><input id="pirates" type="range" min="0" max="36" step="1" value="10"></label>
+    <label class="line">殘骸可打撈比例 <output id="salvage"></output><input id="share" type="range" min="10" max="80" step="5" value="60"></label></div>
+  <div id="riskTable"></div><div id="explain" class="interpret"></div>
+  <details><summary>經濟假設</summary>
+   <p>這裡是四種策略的比較試驗。每輪有 40% 礦工先偵察，載貨 48、成本 16、自然遇難率 3.5%，其餘載貨 60、成本 14、自然遇難率 10%。偵察和直接採集各被單一海盜擊毀的機率為 34% 和 69%，多人圍攻時每人各試一次。礦工失敗可保留 20% 船貨，另付出估值 12 的損失。</p>
+   <p>假設每名海盜成本 7，出手未得另耗 4，成功後有 16% 機率遭到反截，另損 8。安全航線淨收益設為 16 作比較基準。數值單位為等值物資，已折算時間與補給。實際星圖交火採逐次操作和實際打撈，沒有這些固定勝率與費用。</p>
+  </details>
+ </section>
+ <footer><a href="index.html">前往個人遠征　↗</a><a href="../play/credits.html">資料來源</a></footer>
+</main>
+</body>
+</html>
